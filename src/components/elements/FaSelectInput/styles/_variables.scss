@@ -28,6 +28,8 @@ $faSelectInput-menu-zIndex: 7002;
 /* Same app $iconSize box as Project Overview last-opened document glyphs. */
 $faSelectInput-optionIcon-avatar-paddingInline: 8px;
 $faSelectInput-optionIcon-boxSize: paletteGlobals.$iconSize;
+/* fa-link is wider than the em square; this scale keeps the whole chain inside the box. */
+$faSelectInput-optionIcon-linkGlyph-fitScale: 0.74;
 $faSelectInput-optionMatch-color: fa-v('primary-bright', $primary-bright);
 $faSelectInput-optionMatch-fontWeight: 500;
 $faSelectInput-width: 100%;

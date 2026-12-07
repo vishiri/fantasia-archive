@@ -42,9 +42,6 @@
 body .faSelectInput__menu.q-menu {
   background-color: $faSelectInput-menu-backgroundColor;
   color: $faSelectInput-menu-item-color;
-  max-width: $faSelectInput-menu-maxWidth !important;
-  min-width: $faSelectInput-menu-minWidth !important;
-  width: $faSelectInput-menu-width !important;
   z-index: $faSelectInput-menu-zIndex !important;
 
   .faSelectInput__optionMatch {
@@ -122,6 +119,13 @@ body .faSelectInput__menu.q-menu {
   }
 }
 
+/* 600px shell. matchControl lets Quasar fit min-width to the field. */
+body .faSelectInput__menu.q-menu:not(.faSelectInput__menu--matchControl) {
+  max-width: $faSelectInput-menu-maxWidth !important;
+  min-width: $faSelectInput-menu-minWidth !important;
+  width: $faSelectInput-menu-width !important;
+}
+
 /*
  * Option / inline selected icons: same $iconSize box as Project Overview last-opened document glyphs.
  * Beats Quasar avatar / `.q-item__section--side > .q-icon { font-size: 24px }`.
@@ -157,6 +161,16 @@ body .faSelectInput__menu.q-menu {
     height: 1em;
     line-height: 1;
     width: 1em;
+  }
+
+  /* Square width/height clips fa-link before fit-scale. Size the pseudo to the glyph. */
+  &.fa-solid.fa-link {
+    --fa-q-icon-display-glyph-fit-scale: #{$faSelectInput-optionIcon-linkGlyph-fitScale};
+
+    &::before {
+      height: auto;
+      width: auto;
+    }
   }
 }
 

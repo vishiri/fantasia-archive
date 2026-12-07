@@ -27,6 +27,7 @@
         :label="$t('dialogs.projectMedia.massEditColumnType')"
         mode="otherType"
         :options="typeOptions"
+        :popup-content-class="selectMenuClass"
         selection-presentation="inline"
         :test-locator="`${locatorPrefix}-type-${row.id}`"
         @update:model-value="patchType"
@@ -42,6 +43,7 @@
         :label="$t('dialogs.projectMedia.massEditColumnInternalType')"
         mode="otherType"
         :options="internalTypeOptions"
+        :popup-content-class="selectMenuClass"
         selection-presentation="inline"
         :test-locator="`${locatorPrefix}-internalType-${row.id}`"
         @update:model-value="patchInternalType"
@@ -57,6 +59,7 @@
         :label="$t('dialogs.projectMedia.massEditColumnExternalType')"
         mode="otherType"
         :options="externalTypeOptions"
+        :popup-content-class="selectMenuClass"
         selection-presentation="inline"
         :test-locator="`${locatorPrefix}-externalType-${row.id}`"
         @update:model-value="patchExternalType"
@@ -142,6 +145,12 @@ const props = withDefaults(defineProps<{
 const fieldDense = computed(() => {
   return props.dense ?? true
 })
+
+const selectMenuMatchControl = props.stackTypeRow
+  ? ' faSelectInput__menu--matchControl'
+  : ''
+
+const selectMenuClass = `faSelectInput__menu dialogProjectMedia__selectMenu${selectMenuMatchControl}`
 
 const selectOptionById = selectFaProjectMediaMassEditOptionById
 

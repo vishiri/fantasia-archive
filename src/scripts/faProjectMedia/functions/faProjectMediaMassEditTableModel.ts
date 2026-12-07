@@ -7,26 +7,32 @@ export function buildFaProjectMediaMassEditSelectOptionLists (t: (key: string) =
 } {
   const typeInternal: I_faSelectInputObjectItem = {
     id: 'internal',
+    icon: 'fa-solid fa-folder',
     name: t('dialogs.projectMedia.massEditTypeInternal')
   }
   const typeExternal: I_faSelectInputObjectItem = {
     id: 'external',
+    icon: 'fa-solid fa-globe',
     name: t('dialogs.projectMedia.massEditTypeExternal')
   }
   const internalEmbedded: I_faSelectInputObjectItem = {
     id: 'embedded',
+    icon: 'fa-solid fa-database',
     name: t('dialogs.projectMedia.massEditInternalTypeEmbedded')
   }
   const internalLinkedOutside: I_faSelectInputObjectItem = {
     id: 'linked_outside',
+    icon: 'fa-solid fa-up-right-from-square',
     name: t('dialogs.projectMedia.massEditInternalTypeLinkedOutside')
   }
   const internalLinkedInProject: I_faSelectInputObjectItem = {
     id: 'linked_in_project',
+    icon: 'fa-solid fa-link',
     name: t('dialogs.projectMedia.massEditInternalTypeLinkedInProject')
   }
   const externalLinked: I_faSelectInputObjectItem = {
     id: 'linked',
+    icon: 'fa-solid fa-link',
     name: t('dialogs.projectMedia.massEditExternalTypeLinked')
   }
   const externalEmbed: I_faSelectInputObjectItem = {

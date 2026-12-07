@@ -8,32 +8,38 @@ import DialogProjectMediaMassEditBlockFields from '../DialogProjectMediaMassEdit
 const typeOptions: I_faSelectInputObjectItem[] = [
   {
     id: 'internal',
-    name: 'Internal'
+    icon: 'fa-solid fa-folder',
+    name: 'Local'
   },
   {
     id: 'external',
-    name: 'External'
+    icon: 'fa-solid fa-globe',
+    name: 'Online'
   }
 ]
 
 const internalTypeOptions: I_faSelectInputObjectItem[] = [
   {
     id: 'embedded',
-    name: 'Embedded'
+    icon: 'fa-solid fa-database',
+    name: 'Embedded inside project file'
   },
   {
     id: 'linked_outside',
-    name: 'Linked outside project'
+    icon: 'fa-solid fa-up-right-from-square',
+    name: 'Linked outside project folder'
   },
   {
     id: 'linked_in_project',
-    name: 'Linked in project'
+    icon: 'fa-solid fa-link',
+    name: 'Linked inside project folder'
   }
 ]
 
 const externalTypeOptions: I_faSelectInputObjectItem[] = [
   {
     id: 'linked',
+    icon: 'fa-solid fa-link',
     name: 'Linked'
   },
   {
@@ -64,7 +70,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Project Media mass-edit fields: Title, Type plus Internal or External type, then Internal link, External link, or External embed body when Embed is selected.'
+          'Project Media mass-edit fields: Title, Type plus Local or Online type, then Local link, Online link, or Online embed body when Embed is selected.'
       }
     },
     layout: 'padded'

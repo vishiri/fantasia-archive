@@ -202,6 +202,16 @@ const {
     min-height: 0;
     overflow: hidden;
   }
+
+  .faSelectInput__selectedInline > span {
+    margin-top: $dialogProjectMedia-selectInlineLabel-marginTop;
+  }
+}
+
+/* Menu teleports to body. Spans are inline, so margin-top needs a block box. */
+body .faSelectInput__menu.dialogProjectMedia__selectMenu .q-item__label > span {
+  display: inline-block;
+  margin-top: $dialogProjectMedia-selectInlineLabel-marginTop;
 }
 </style>
 <style lang="scss" src="./styles/DialogProjectMedia.cardActions.unscoped.scss"></style>
