@@ -12,7 +12,7 @@ import type { T_faActiveProjectOpenFlowOutcome } from 'app/types/I_faActiveProje
 import {
   finalizeFaActiveProjectOpenResult,
   tryReuseFaActiveProjectKnownPath
-} from 'app/src/scripts/projectManagement/projectManagement_manager'
+} from 'app/src/scripts/projectManagement/faActiveProjectOpenFlow_manager'
 import {
   buildFaActiveProjectFromBridgeProject,
   coerceFaActiveProjectCreateUserOutcome,
