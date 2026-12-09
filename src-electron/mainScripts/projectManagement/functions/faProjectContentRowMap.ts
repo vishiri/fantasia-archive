@@ -143,7 +143,8 @@ export function mapFaProjectMediaRow (row: I_faSqlMediaRow): I_faProjectMedia {
   const displayName = row.display_name
   const externalLink = row.external_link
   const externalEmbed = row.external_embed
-  const internalLink = row.internal_link
+  const internalLinkInProject = row.internal_link_in_project
+  const internalLinkOutsideProject = row.internal_link_outside_project
   const createdAtMs = row.created_at_ms
   const updatedAtMs = row.updated_at_ms
   return {
@@ -154,7 +155,8 @@ export function mapFaProjectMediaRow (row: I_faSqlMediaRow): I_faProjectMedia {
     externalType,
     externalLink,
     externalEmbed,
-    internalLink,
+    internalLinkInProject,
+    internalLinkOutsideProject,
     internalEmbed,
     createdAtMs,
     updatedAtMs

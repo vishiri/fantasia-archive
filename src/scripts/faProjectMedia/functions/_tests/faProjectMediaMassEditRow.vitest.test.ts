@@ -3,6 +3,7 @@ import { expect, test } from 'vitest'
 import type { I_faProjectMediaMassEditRow } from 'app/types/I_faProjectMediaDomain'
 
 import { decodeFaProjectMediaUrlSegmentOrRaw } from '../../faProjectMediaDisplayNameDecodeWiring'
+import { resolveFaProjectMediaLocalAddMediumLabelKey } from '../faProjectMediaMassEditTableModel'
 
 import {
   appendFaProjectMediaMassEditIntakeRows,
@@ -40,7 +41,8 @@ function sampleRow (
     internalType: 'linked_outside',
     externalType: 'linked',
     externalLink: 'https://cdn.example.com/foo/bar.png',
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalEmbed: null,
     externalEmbed: '',
     createdAtMs: 0,
@@ -91,7 +93,7 @@ test('Test that createFaProjectMediaMassEditRowFromOnlineUrl builds an external 
   expect(row.externalType).toBe('linked')
   expect(row.externalLink).toBe('https://cdn.example.com/foo/bar.png')
   expect(row.externalEmbed).toBe('')
-  expect(row.internalLink).toBe('')
+  expect(row.internalLinkOutsideProject).toBe('')
   expect(row.internalEmbed).toBeNull()
   expect(row.isNew).toBe(true)
 })
@@ -118,12 +120,33 @@ test('Test that appendFaProjectMediaMassEditIntakeRows concatenates rows', () =>
   ])
 })
 
+test('Test that resolveFaProjectMediaLocalAddMediumLabelKey follows local subtype', () => {
+  expect(resolveFaProjectMediaLocalAddMediumLabelKey(sampleRow())).toBe('')
+  expect(resolveFaProjectMediaLocalAddMediumLabelKey(sampleRow({
+    type: 'internal',
+    internalType: 'embedded'
+  }))).toBe('dialogs.projectMedia.massEditAddLocalEmbedMedium')
+  expect(resolveFaProjectMediaLocalAddMediumLabelKey(sampleRow({
+    type: 'internal',
+    internalType: 'linked_in_project'
+  }))).toBe('dialogs.projectMedia.massEditAddLocalInProjectMedium')
+  expect(resolveFaProjectMediaLocalAddMediumLabelKey(sampleRow({
+    type: 'internal',
+    internalType: 'linked_outside'
+  }))).toBe('dialogs.projectMedia.massEditAddLocalOutsideProjectMedium')
+  expect(resolveFaProjectMediaLocalAddMediumLabelKey(sampleRow({
+    type: 'internal',
+    internalType: ''
+  }))).toBe('')
+})
+
 test('Test that resolveFaProjectMediaMassEditFieldEnablement follows type and subtype', () => {
   expect(resolveFaProjectMediaMassEditFieldEnablement(sampleRow())).toEqual({
     externalEmbed: false,
     externalLink: true,
     externalType: true,
-    internalLink: false,
+    internalLinkInProject: false,
+    internalLinkOutsideProject: false,
     internalType: false
   })
   expect(resolveFaProjectMediaMassEditFieldEnablement(sampleRow({
@@ -134,17 +157,18 @@ test('Test that resolveFaProjectMediaMassEditFieldEnablement follows type and su
     externalEmbed: false,
     externalLink: false,
     externalType: false,
-    internalLink: false,
+    internalLinkInProject: false,
+    internalLinkOutsideProject: false,
     internalType: true
   })
   expect(resolveFaProjectMediaMassEditFieldEnablement(sampleRow({
     type: 'internal',
     internalType: 'linked_outside'
-  })).internalLink).toBe(true)
+  })).internalLinkOutsideProject).toBe(true)
   expect(resolveFaProjectMediaMassEditFieldEnablement(sampleRow({
     type: 'internal',
     internalType: 'linked_in_project'
-  })).internalLink).toBe(true)
+  })).internalLinkInProject).toBe(true)
   expect(resolveFaProjectMediaMassEditFieldEnablement(sampleRow({
     externalType: ''
   })).externalLink).toBe(false)
@@ -154,7 +178,8 @@ test('Test that resolveFaProjectMediaMassEditFieldEnablement follows type and su
     externalEmbed: true,
     externalLink: false,
     externalType: true,
-    internalLink: false,
+    internalLinkInProject: false,
+    internalLinkOutsideProject: false,
     internalType: false
   })
 })
@@ -172,12 +197,14 @@ test('Test that resolveFaProjectMediaMassEditPreviewUrl uses the visible URL fie
   }))).toBe('https://cdn.example.com/foo/bar.png')
   expect(resolveFaProjectMediaMassEditPreviewUrl(sampleRow({
     type: 'internal',
-    internalLink: '  https://inside.test/a.png  ',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '  https://inside.test/a.png  ',
     externalLink: 'https://cdn.example.com/foo/bar.png'
   }))).toBe('https://inside.test/a.png')
   expect(resolveFaProjectMediaMassEditPreviewUrl(sampleRow({
     type: 'internal',
-    internalLink: '   '
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '   '
   }))).toBe('')
   expect(resolveFaProjectMediaMassEditPreviewUrl(sampleRow({
     externalType: 'embed',

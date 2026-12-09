@@ -1,0 +1,89 @@
+.dialogProjectMedia__listPanel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding-inline: $dialogProjectMedia-body-paddingInline;
+}
+
+.dialogProjectMedia__listHeader {
+  align-items: flex-start;
+  display: flex;
+  flex: 0 0 auto;
+  gap: $dialogProjectMedia-listHeader-gap;
+  justify-content: space-between;
+  min-height: $dialogProjectMedia-listHeader-minHeight;
+  overflow: visible;
+  padding-block: $dialogProjectMedia-listHeader-glowClearance;
+  position: relative;
+  z-index: 1;
+}
+
+.dialogProjectMedia__listScroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+}
+
+.dialogProjectMedia__listAddNew {
+  flex: 0 0 auto;
+}
+
+.dialogProjectMedia__listHeaderFilters {
+  align-items: flex-start;
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: $dialogProjectMedia-listHeader-gap;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.dialogProjectMedia__listFilter {
+  flex: 1 1 $dialogProjectMedia-listFilter-width;
+  max-width: $dialogProjectMedia-listFilter-width;
+  min-width: $dialogProjectMedia-listFilter-minWidth;
+
+  /* stylelint-disable selector-pseudo-class-no-unknown -- :deep into FaSelectInput chips */
+  :deep(.q-chip) {
+    background: $dialogProjectMedia-listFilterChip-backgroundColor !important;
+    color: $dialogProjectMedia-listFilterChip-textColor !important;
+  }
+
+  :deep(.q-chip .q-chip__content) {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap !important;
+    white-space: normal;
+  }
+
+  :deep(.q-chip .q-icon:not(.q-chip__icon--remove)) {
+    display: none !important;
+  }
+
+  :deep(.q-chip .q-icon),
+  :deep(.q-chip .q-icon::before) {
+    --fa-color-glyph-base: #{$dialogProjectMedia-listFilterChip-textColor};
+
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    background-image: none !important;
+    color: $dialogProjectMedia-listFilterChip-textColor !important;
+    filter: none !important;
+    -webkit-text-fill-color: $dialogProjectMedia-listFilterChip-textColor !important;
+  }
+  /* stylelint-enable selector-pseudo-class-no-unknown */
+}
+
+.dialogProjectMedia__searchInput {
+  width: 100%;
+}
+
+.dialogProjectMedia__searchWrapper {
+  flex: 0 0 auto;
+  width: $dialogProjectMedia-searchWrapper-width;
+}

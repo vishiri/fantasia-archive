@@ -56,40 +56,6 @@
   flex: 0 0 auto;
 }
 
-.dialogProjectMedia__listPanel {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-  min-width: 0;
-  overflow: auto;
-  padding-inline: $dialogProjectMedia-body-paddingInline;
-}
-
-.dialogProjectMedia__listHeader {
-  flex: 0 0 auto;
-  min-height: $dialogProjectMedia-listHeader-minHeight;
-  position: relative;
-
-  .dialogProjectMedia__panelTitle {
-    padding-inline-end: $dialogProjectMedia-title-paddingInlineEnd;
-  }
-}
-
-.dialogProjectMedia__searchInput {
-  width: 100%;
-}
-
-.dialogProjectMedia__searchWrapper {
-  pointer-events: auto;
-  position: absolute;
-  right: $dialogProjectMedia-searchWrapper-right;
-  top: $dialogProjectMedia-searchWrapper-top;
-  width: $dialogProjectMedia-searchWrapper-width !important;
-  z-index: $dialogProjectMedia-searchWrapper-zIndex;
-}
-
 .dialogProjectMedia__addDropZone {
   align-items: center;
   border: $dialogProjectMedia-addDropZone-borderWidth dashed $dialogProjectMedia-addDropZone-borderColor;

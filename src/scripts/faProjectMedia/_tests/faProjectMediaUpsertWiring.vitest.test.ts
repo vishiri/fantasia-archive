@@ -21,7 +21,8 @@ const sampleItems: I_faProjectMediaUpsertItem[] = [{
   externalLink: 'https://cdn.example.test/art.png',
   externalType: 'linked',
   id: '550e8400-e29b-41d4-a716-446655440000',
-  internalLink: '',
+  internalLinkInProject: '',
+  internalLinkOutsideProject: '',
   internalType: '',
   type: 'external'
 }]

@@ -24,7 +24,8 @@ const sampleRow: I_faProjectMediaMassEditRow = {
   externalType: 'linked',
   externalLink: 'https://cdn.example.com/foo/bar.png',
   externalEmbed: '',
-  internalLink: '',
+  internalLinkInProject: '',
+  internalLinkOutsideProject: '',
   internalEmbed: null,
   createdAtMs: 0,
   updatedAtMs: 0,
@@ -139,7 +140,8 @@ test('Test that DialogProjectMediaMassEditList disables sibling fields by type',
     internalType: '',
     externalType: '',
     externalLink: '',
-    internalLink: 'doc-1'
+    internalLinkInProject: '',
+    internalLinkOutsideProject: 'doc-1'
   }
   const w = mount(DialogProjectMediaMassEditList, {
     global: listGlobal,
@@ -166,8 +168,11 @@ test('Test that DialogProjectMediaMassEditList disables sibling fields by type',
     w.find('[data-test-locator="dialogProjectMedia-massEdit-externalType-row-2"]').exists()
   ).toBe(false)
   expect(
-    w.get('[data-test-locator="dialogProjectMedia-massEdit-internalLink-row-2"]').attributes('disabled')
-  ).toBeDefined()
+    w.find('[data-test-locator="dialogProjectMedia-massEdit-internalLinkInProject-row-2"]').exists()
+  ).toBe(false)
+  expect(
+    w.find('[data-test-locator="dialogProjectMedia-massEdit-internalLinkOutsideProject-row-2"]').exists()
+  ).toBe(false)
 
   await w.get('[data-test-locator="dialogProjectMedia-massEdit-type-row-1"]').trigger('click')
   const updated = lastEmittedRows(w)

@@ -163,8 +163,9 @@ body .faSelectInput__menu.q-menu:not(.faSelectInput__menu--matchControl) {
     width: 1em;
   }
 
-  /* Square width/height clips fa-link before fit-scale. Size the pseudo to the glyph. */
-  &.fa-solid.fa-link {
+  /* Square width/height clips wide solids before fit-scale. Size the pseudo to the glyph. */
+  &.fa-solid.fa-link,
+  &.fa-solid.fa-up-right-from-square {
     --fa-q-icon-display-glyph-fit-scale: #{$faSelectInput-optionIcon-linkGlyph-fitScale};
 
     &::before {

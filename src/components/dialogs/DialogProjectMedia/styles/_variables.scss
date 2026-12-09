@@ -47,8 +47,16 @@ $dialogProjectMedia-massEditThumb-borderColor: color-mix(
 $dialogProjectMedia-massEditThumb-borderRadius: 6px;
 $dialogProjectMedia-massEditThumb-borderWidth: 1px;
 $dialogProjectMedia-listGrid-gap: 16px;
+$dialogProjectMedia-listFilter-minWidth: 160px;
+$dialogProjectMedia-listFilter-width: 220px;
+$dialogProjectMedia-listFilterChip-backgroundColor: #dde4e4;
+$dialogProjectMedia-listFilterChip-textColor: #1b333e;
+$dialogProjectMedia-listHeader-gap: 12px;
+/* Room for the fantasy outline-button hover shadow (22px blur, 8px drop). */
+$dialogProjectMedia-listHeader-glowClearance: 32px;
 $dialogProjectMedia-listHeader-minHeight: 40px;
 $dialogProjectMedia-listThumb-height: 150px;
+$dialogProjectMedia-localAddMedium-marginTop: 20px;
 $dialogProjectMedia-massEditThumb-height: 136px;
 $dialogProjectMedia-massEditThumb-imageObjectFit: cover;
 $dialogProjectMedia-thumbCaption-backgroundColor: color-mix(
@@ -70,10 +78,7 @@ $dialogProjectMedia-massEditThumb-previewErrorBorderColor: fa-v('warning', $warn
 $dialogProjectMedia-massEditThumb-typeIcon-color: fa-v('accent', $accent);
 $dialogProjectMedia-massEditThumb-warningIcon-color: fa-v('warning', $warning);
 $dialogProjectMedia-massEditThumb-warningIconSize: 48px;
-$dialogProjectMedia-searchWrapper-right: 0;
-$dialogProjectMedia-searchWrapper-top: 0;
 $dialogProjectMedia-searchWrapper-width: 250px;
-$dialogProjectMedia-searchWrapper-zIndex: 11;
 $dialogProjectMedia-selectInlineLabel-marginTop: 3px;
 $dialogProjectMedia-singleEditForm-paddingInline: 16px;
 $dialogProjectMedia-singleEditForm-width: 100%;
@@ -92,3 +97,5 @@ $dialogProjectMedia-singleEditSlide-maxWidth: 100%;
 $dialogProjectMedia-singleEditSlide-width: 700px;
 $dialogProjectMedia-singleEditSlide-zIndex: 20;
 $dialogProjectMedia-title-paddingInlineEnd: 240px;
+$dialogProjectMedia-typeHelp-lineGap: 8px;
+$dialogProjectMedia-typeHelp-marginRight: 8px;

@@ -4,12 +4,13 @@ import {
   FA_PROJECT_MEDIA_EXTERNAL_EMBED_COLUMN,
   FA_PROJECT_MEDIA_EXTERNAL_LINK_COLUMN,
   FA_PROJECT_MEDIA_EXTERNAL_TYPE_COLUMN,
-  FA_PROJECT_MEDIA_INTERNAL_LINK_COLUMN,
+  FA_PROJECT_MEDIA_INTERNAL_LINK_IN_PROJECT_COLUMN,
+  FA_PROJECT_MEDIA_INTERNAL_LINK_OUTSIDE_PROJECT_COLUMN,
   FA_PROJECT_MEDIA_INTERNAL_TYPE_COLUMN,
-  FA_PROJECT_MEDIA_SELECT_SQL,
   FA_PROJECT_MEDIA_TYPE_COLUMN,
   FA_PROJECT_TABLE_MEDIA
 } from '../functions/faProjectDbSchemaDdl'
+import { FA_PROJECT_MEDIA_SELECT_SQL } from '../functions/faProjectMediaSelectSql'
 import { mapFaProjectMediaRow } from '../functions/faProjectContentRowMap'
 import {
   createFaProjectNamedEntity,
@@ -46,14 +47,18 @@ const MEDIA_INSERT_SQL =
   'id, display_name, ' +
   `${FA_PROJECT_MEDIA_TYPE_COLUMN}, ${FA_PROJECT_MEDIA_INTERNAL_TYPE_COLUMN}, ` +
   `${FA_PROJECT_MEDIA_EXTERNAL_TYPE_COLUMN}, ${FA_PROJECT_MEDIA_EXTERNAL_LINK_COLUMN}, ` +
-  `${FA_PROJECT_MEDIA_EXTERNAL_EMBED_COLUMN}, ${FA_PROJECT_MEDIA_INTERNAL_LINK_COLUMN}, ` +
-  'created_at_ms, updated_at_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+  `${FA_PROJECT_MEDIA_EXTERNAL_EMBED_COLUMN}, ` +
+  `${FA_PROJECT_MEDIA_INTERNAL_LINK_IN_PROJECT_COLUMN}, ` +
+  `${FA_PROJECT_MEDIA_INTERNAL_LINK_OUTSIDE_PROJECT_COLUMN}, ` +
+  'created_at_ms, updated_at_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
 
 const MEDIA_UPDATE_SQL =
   `UPDATE ${FA_PROJECT_TABLE_MEDIA} SET display_name = ?, ` +
   `${FA_PROJECT_MEDIA_TYPE_COLUMN} = ?, ${FA_PROJECT_MEDIA_INTERNAL_TYPE_COLUMN} = ?, ` +
   `${FA_PROJECT_MEDIA_EXTERNAL_TYPE_COLUMN} = ?, ${FA_PROJECT_MEDIA_EXTERNAL_LINK_COLUMN} = ?, ` +
-  `${FA_PROJECT_MEDIA_EXTERNAL_EMBED_COLUMN} = ?, ${FA_PROJECT_MEDIA_INTERNAL_LINK_COLUMN} = ?, ` +
+  `${FA_PROJECT_MEDIA_EXTERNAL_EMBED_COLUMN} = ?, ` +
+  `${FA_PROJECT_MEDIA_INTERNAL_LINK_IN_PROJECT_COLUMN} = ?, ` +
+  `${FA_PROJECT_MEDIA_INTERNAL_LINK_OUTSIDE_PROJECT_COLUMN} = ?, ` +
   'updated_at_ms = ? WHERE id = ?'
 
 function assertMediaRowExists (
@@ -89,7 +94,8 @@ function insertFaProjectMediaRow (
     item.externalType,
     item.externalLink,
     item.externalEmbed,
-    item.internalLink,
+    item.internalLinkInProject,
+    item.internalLinkOutsideProject,
     nowMs,
     nowMs
   )
@@ -107,7 +113,8 @@ function updateFaProjectMediaRow (
     item.externalType,
     item.externalLink,
     item.externalEmbed,
-    item.internalLink,
+    item.internalLinkInProject,
+    item.internalLinkOutsideProject,
     nowMs,
     item.id
   )

@@ -571,7 +571,7 @@ test('Test that FaSelectInput object chip shows icon and uses new chip color', (
   })
 
   expect(wrapper.find('.q-chip-stub').exists()).toBe(true)
-  expect(wrapper.find('.q-icon-stub').exists()).toBe(true)
+  expect(wrapper.get('.q-icon-stub').classes()).not.toContain('faSelectInput__optionIcon')
 })
 
 /**

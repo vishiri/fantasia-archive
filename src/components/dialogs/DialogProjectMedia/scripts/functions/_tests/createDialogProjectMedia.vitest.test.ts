@@ -30,7 +30,8 @@ function mapFaProjectMediaToMassEditRow (item: I_faProjectMedia): I_faProjectMed
     externalType: item.externalType,
     id: item.id,
     internalEmbed: item.internalEmbed,
-    internalLink: item.internalLink,
+    internalLinkInProject: item.internalLinkInProject,
+    internalLinkOutsideProject: item.internalLinkOutsideProject,
     internalType: item.internalType,
     isNew: false,
     type: item.type,
@@ -63,7 +64,7 @@ function isFaProjectMediaMassEditRowDirty (
   if (draft.externalEmbed !== baseline.externalEmbed) {
     return true
   }
-  return draft.internalLink !== baseline.internalLink
+  return draft.internalLinkOutsideProject !== baseline.internalLinkOutsideProject
 }
 
 function resolveFaProjectMediaDialogPersistent (input: {
@@ -112,7 +113,8 @@ function mapRowToUpsertItem (row: I_faProjectMediaMassEditRow) {
     externalLink: row.externalLink,
     externalType: row.externalType,
     id: row.id,
-    internalLink: row.internalLink,
+    internalLinkInProject: row.internalLinkInProject,
+    internalLinkOutsideProject: row.internalLinkOutsideProject,
     internalType: row.internalType,
     type: row.type
   }
@@ -228,7 +230,8 @@ test('Test that createDialogProjectMedia submitOnlineUrls appends rows and switc
       externalType: 'linked',
       externalLink: 'https://a.test/one',
       externalEmbed: '',
-      internalLink: '',
+      internalLinkInProject: '',
+      internalLinkOutsideProject: '',
       internalEmbed: null,
       createdAtMs: 0,
       updatedAtMs: 0,
@@ -276,7 +279,8 @@ test('Test that createDialogProjectMedia close clears mass-edit rows and URL pan
       externalType: 'linked',
       externalLink: 'https://a.test/one',
       externalEmbed: '',
-      internalLink: '',
+      internalLinkInProject: '',
+      internalLinkOutsideProject: '',
       internalEmbed: null,
       createdAtMs: 0,
       updatedAtMs: 0,
@@ -297,7 +301,8 @@ test('Test that createDialogProjectMedia close clears mass-edit rows and URL pan
     externalType: 'linked',
     id: 'a',
     internalEmbed: null,
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalType: 'linked_outside',
     type: 'external',
     updatedAtMs: 0
@@ -353,7 +358,8 @@ test('Test that createDialogProjectMedia save and back to list clears rows after
       externalType: 'linked',
       id: 'a',
       internalEmbed: null,
-      internalLink: '',
+      internalLinkInProject: '',
+      internalLinkOutsideProject: '',
       internalType: 'linked_outside',
       isNew: true,
       type: 'external',
@@ -375,7 +381,8 @@ test('Test that createDialogProjectMedia save and back to list clears rows after
       externalLink: 'https://a.test/one',
       externalType: 'linked',
       id: 'a',
-      internalLink: '',
+      internalLinkInProject: '',
+      internalLinkOutsideProject: '',
       internalType: 'linked_outside',
       type: 'external'
     }]
@@ -396,7 +403,8 @@ test('Test that createDialogProjectMedia save and close dismisses after success'
       externalType: 'linked',
       id: 'a',
       internalEmbed: null,
-      internalLink: '',
+      internalLinkInProject: '',
+      internalLinkOutsideProject: '',
       internalType: 'linked_outside',
       isNew: true,
       type: 'external',
@@ -419,7 +427,8 @@ test('Test that createDialogProjectMedia failed save keeps the mass-edit session
       externalType: 'linked',
       id: 'a',
       internalEmbed: null,
-      internalLink: '',
+      internalLinkInProject: '',
+      internalLinkOutsideProject: '',
       internalType: 'linked_outside',
       isNew: true,
       type: 'external',
@@ -448,7 +457,8 @@ test('Test that createDialogProjectMedia save and back to list reloads list medi
       externalType: 'linked',
       id: 'saved',
       internalEmbed: null,
-      internalLink: '',
+      internalLinkInProject: '',
+      internalLinkOutsideProject: '',
       internalType: 'linked_outside',
       type: 'external',
       updatedAtMs: 0
@@ -463,7 +473,8 @@ test('Test that createDialogProjectMedia save and back to list reloads list medi
       externalType: 'linked',
       id: 'a',
       internalEmbed: null,
-      internalLink: '',
+      internalLinkInProject: '',
+      internalLinkOutsideProject: '',
       internalType: 'linked_outside',
       isNew: true,
       type: 'external',
@@ -490,7 +501,8 @@ const sampleListItem: I_faProjectMedia = {
   externalType: 'linked',
   id: 'saved',
   internalEmbed: null,
-  internalLink: '',
+  internalLinkInProject: '',
+  internalLinkOutsideProject: '',
   internalType: 'linked_outside',
   type: 'external',
   updatedAtMs: 0
@@ -547,7 +559,8 @@ test('Test that createDialogProjectMedia single-edit slide save reloads the list
       externalLink: 'https://a.test/saved.png',
       externalType: 'linked',
       id: 'saved',
-      internalLink: '',
+      internalLinkInProject: '',
+      internalLinkOutsideProject: '',
       internalType: 'linked_outside',
       type: 'external'
     }]

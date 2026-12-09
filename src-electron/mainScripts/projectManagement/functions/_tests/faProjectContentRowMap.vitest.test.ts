@@ -89,7 +89,8 @@ function buildFaSqlMediaRowFixture (overrides: Partial<I_faSqlMediaRow> = {}): I
     external_type: '',
     external_link: '',
     external_embed: '',
-    internal_link: '',
+    internal_link_in_project: '',
+    internal_link_outside_project: '',
     internal_embed: null,
     created_at_ms: 7,
     updated_at_ms: 8,
@@ -108,7 +109,8 @@ test('Test that mapFaProjectMediaRow maps type columns and empty embed', () => {
   expect(mapped.externalType).toBe('')
   expect(mapped.externalLink).toBe('')
   expect(mapped.externalEmbed).toBe('')
-  expect(mapped.internalLink).toBe('')
+  expect(mapped.internalLinkInProject).toBe('')
+  expect(mapped.internalLinkOutsideProject).toBe('')
   expect(mapped.internalEmbed).toBeNull()
 })
 
@@ -130,14 +132,14 @@ test('Test that mapFaProjectMediaRow maps linked types and empty Uint8Array embe
     internal_type: 'linked_outside',
     external_type: 'linked',
     external_link: 'https://example.test/a',
-    internal_link: 'C:\\media\\a.png',
+    internal_link_outside_project: 'C:\\media\\a.png',
     internal_embed: new Uint8Array()
   }))
   expect(mapped.type).toBe('external')
   expect(mapped.internalType).toBe('linked_outside')
   expect(mapped.externalType).toBe('linked')
   expect(mapped.externalLink).toBe('https://example.test/a')
-  expect(mapped.internalLink).toBe('C:\\media\\a.png')
+  expect(mapped.internalLinkOutsideProject).toBe('C:\\media\\a.png')
   expect(mapped.internalEmbed).toBeNull()
 })
 

@@ -17,7 +17,8 @@ const sampleRow: I_faProjectMediaMassEditRow = {
   externalType: 'linked',
   externalLink: 'https://cdn.example.com/foo/bar.png',
   externalEmbed: '',
-  internalLink: '',
+  internalLinkInProject: '',
+  internalLinkOutsideProject: '',
   internalEmbed: null,
   createdAtMs: 0,
   updatedAtMs: 0,
@@ -157,9 +158,12 @@ test('Test that DialogProjectMediaMassEditBlock renders external fields and prev
   expect(w.find('[data-test-locator="dialogProjectMedia-massEdit-internalType-row-1"]').exists()).toBe(
     false
   )
-  expect(w.find('[data-test-locator="dialogProjectMedia-massEdit-internalLink-row-1"]').exists()).toBe(
+  expect(w.find('[data-test-locator="dialogProjectMedia-massEdit-internalLinkInProject-row-1"]').exists()).toBe(
     false
   )
+  expect(
+    w.find('[data-test-locator="dialogProjectMedia-massEdit-internalLinkOutsideProject-row-1"]').exists()
+  ).toBe(false)
   expect(
     w.get('[data-test-locator="dialogProjectMedia-massEdit-previewImage-row-1"]').attributes('src')
   ).toBe('https://cdn.example.com/foo/bar.png')
@@ -180,34 +184,35 @@ test('Test that DialogProjectMediaMassEditBlock renders external fields and prev
 
 /**
  * DialogProjectMediaMassEditBlock
- * Internal embedded hides external pair and disables internal URL.
+ * Internal embedded hides both local link fields and the online pair.
  */
-test('Test that DialogProjectMediaMassEditBlock shows internal pair and disables embedded URL', () => {
+test('Test that DialogProjectMediaMassEditBlock hides local links for embedded', () => {
   const row: I_faProjectMediaMassEditRow = {
     ...sampleRow,
     type: 'internal',
     internalType: 'embedded',
     externalType: '',
     externalLink: '',
-    internalLink: ''
+    internalLinkInProject: '',
+    internalLinkOutsideProject: ''
   }
   const w = mountBlock(row)
 
   expect(w.find('[data-test-locator="dialogProjectMedia-massEdit-internalType-row-1"]').exists()).toBe(
     true
   )
-  expect(w.find('[data-test-locator="dialogProjectMedia-massEdit-internalLink-row-1"]').exists()).toBe(
-    true
+  expect(w.find('[data-test-locator="dialogProjectMedia-massEdit-internalLinkInProject-row-1"]').exists()).toBe(
+    false
   )
+  expect(
+    w.find('[data-test-locator="dialogProjectMedia-massEdit-internalLinkOutsideProject-row-1"]').exists()
+  ).toBe(false)
   expect(w.find('[data-test-locator="dialogProjectMedia-massEdit-externalType-row-1"]').exists()).toBe(
     false
   )
   expect(w.find('[data-test-locator="dialogProjectMedia-massEdit-externalLink-row-1"]').exists()).toBe(
     false
   )
-  expect(
-    w.get('[data-test-locator="dialogProjectMedia-massEdit-internalLink-row-1"]').attributes('disabled')
-  ).toBeDefined()
   expect(w.find('[data-test-locator="dialogProjectMedia-massEdit-previewImage-row-1"]').exists()).toBe(
     false
   )
@@ -334,18 +339,24 @@ test('Test that DialogProjectMediaMassEditBlock internal type and link emit row 
     internalType: 'linked_outside',
     externalType: '',
     externalLink: '',
-    internalLink: 'https://inside.test/a.png'
+    internalLinkInProject: '',
+    internalLinkOutsideProject: 'https://inside.test/a.png'
   }
   const w = mountBlock(row)
 
   expect(
+    w.find('[data-test-locator="dialogProjectMedia-massEdit-internalLinkInProject-row-1"]').exists()
+  ).toBe(false)
+  expect(
     w.get('[data-test-locator="dialogProjectMedia-massEdit-previewImage-row-1"]').attributes('src')
   ).toBe('https://inside.test/a.png')
 
-  await w.get('[data-test-locator="dialogProjectMedia-massEdit-internalLink-row-1"]').setValue(
+  await w.get(
+    '[data-test-locator="dialogProjectMedia-massEdit-internalLinkOutsideProject-row-1"]'
+  ).setValue(
     'https://inside.test/b.png'
   )
-  expect(lastEmittedRow(w).internalLink).toBe('https://inside.test/b.png')
+  expect(lastEmittedRow(w).internalLinkOutsideProject).toBe('https://inside.test/b.png')
 
   await w.get('[data-test-locator="dialogProjectMedia-massEdit-internalType-row-1"]').trigger('click')
   expect(lastEmittedRow(w).internalType).toBe('embedded')

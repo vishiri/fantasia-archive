@@ -29,7 +29,8 @@ test('Test that listFaProjectMedia orders equal created times by newest row', ()
     externalType: '' as const,
     externalLink: '',
     externalEmbed: '',
-    internalLink: ''
+    internalLinkInProject: '',
+    internalLinkOutsideProject: ''
   }
   upsertFaProjectMedia(db, {
     ...mediaFields,

@@ -189,10 +189,11 @@ function makeProjectContentTestDb (): {
               external_type: args[4] as string,
               external_link: args[5] as string,
               external_embed: args[6] as string,
-              internal_link: args[7] as string,
+              internal_link_in_project: args[7] as string,
+              internal_link_outside_project: args[8] as string,
               internal_embed: null,
-              created_at_ms: args[8] as number,
-              updated_at_ms: args[9] as number
+              created_at_ms: args[9] as number,
+              updated_at_ms: args[10] as number
             }
             tables.media.set(row.id as string, row)
           }
@@ -209,7 +210,8 @@ function makeProjectContentTestDb (): {
               external_type: '',
               external_link: '',
               external_embed: '',
-              internal_link: '',
+              internal_link_in_project: '',
+              internal_link_outside_project: '',
               internal_embed: null,
               created_at_ms: args[2] as number,
               updated_at_ms: args[3] as number
@@ -521,8 +523,9 @@ function makeProjectContentTestDb (): {
               external_type: args[3] as string,
               external_link: args[4] as string,
               external_embed: args[5] as string,
-              internal_link: args[6] as string,
-              updated_at_ms: args[7] as number
+              internal_link_in_project: args[6] as string,
+              internal_link_outside_project: args[7] as string,
+              updated_at_ms: args[8] as number
             })
           }
         }
@@ -980,7 +983,8 @@ test('Test that getFaProjectMediaById returns a created media row', () => {
   expect(media.externalType).toBe('')
   expect(media.externalLink).toBe('')
   expect(media.externalEmbed).toBe('')
-  expect(media.internalLink).toBe('')
+  expect(media.internalLinkInProject).toBe('')
+  expect(media.internalLinkOutsideProject).toBe('')
   expect(media.internalEmbed).toBeNull()
   expect(getFaProjectMediaById(db as never, media.id).displayName).toBe('Pic')
   expect(getFaProjectMediaById(db as never, media.id).type).toBe('external')
@@ -1295,7 +1299,8 @@ test('Test that upsertFaProjectMedia inserts a new row when the id is unused', (
     externalLink: 'https://cdn.example.test/poster.png',
     externalType: 'embed',
     id,
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalType: '',
     type: 'external'
   })
@@ -1319,7 +1324,8 @@ test('Test that upsertFaProjectMedia updates an existing row by id', () => {
     externalLink: '',
     externalType: '',
     id: media.id,
-    internalLink: 'https://files.example.test/clip.mp4',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: 'https://files.example.test/clip.mp4',
     internalType: 'linked_outside',
     type: 'internal'
   })
@@ -1327,7 +1333,7 @@ test('Test that upsertFaProjectMedia updates an existing row by id', () => {
   expect(updated.displayName).toBe('New')
   expect(updated.type).toBe('internal')
   expect(updated.internalType).toBe('linked_outside')
-  expect(updated.internalLink).toBe('https://files.example.test/clip.mp4')
+  expect(updated.internalLinkOutsideProject).toBe('https://files.example.test/clip.mp4')
   expect(updated.createdAtMs).toBe(media.createdAtMs)
 })
 
@@ -1350,7 +1356,8 @@ test('Test that upsertFaProjectMedia update keeps internal embed bytes', () => {
     externalLink: '',
     externalType: '',
     id: media.id,
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalType: 'embedded',
     type: 'internal'
   })
@@ -1374,7 +1381,8 @@ test('Test that upsertFaProjectMediaMany inserts and updates in one batch', () =
       externalLink: 'https://cdn.example.test/keep.png',
       externalType: 'linked',
       id: existing.id,
-      internalLink: '',
+      internalLinkInProject: '',
+      internalLinkOutsideProject: '',
       internalType: '',
       type: 'external'
     },
@@ -1384,7 +1392,8 @@ test('Test that upsertFaProjectMediaMany inserts and updates in one batch', () =
       externalLink: 'https://cdn.example.test/fresh.png',
       externalType: 'linked',
       id: freshId,
-      internalLink: '',
+      internalLinkInProject: '',
+      internalLinkOutsideProject: '',
       internalType: '',
       type: 'external'
     }

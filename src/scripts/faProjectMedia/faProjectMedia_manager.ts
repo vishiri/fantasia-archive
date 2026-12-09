@@ -51,8 +51,17 @@ import {
 } from './functions/faProjectMediaMassEditUpsert'
 import {
   buildFaProjectMediaMassEditSelectOptionLists,
+  faProjectMediaExternalTypeHelpKeys,
+  faProjectMediaInternalTypeHelpKeys,
+  faProjectMediaTypeHelpKeys,
+  resolveFaProjectMediaLocalAddMediumLabelKey,
   selectFaProjectMediaMassEditOptionById
 } from './functions/faProjectMediaMassEditTableModel'
+import {
+  buildFaProjectMediaListFilterKindOptions,
+  prefixFaProjectMediaListFilterSubtypeOptions
+} from './functions/faProjectMediaListFilter'
+import { filterFaProjectMediaListItems } from './faProjectMediaListFilterWiring'
 
 export const createFaProjectMediaMassEditPreviewBind = createFaProjectMediaMassEditPreviewBindFactory({
   applyProbeFn: applyFaProjectMediaMassEditPreviewProbe,
@@ -75,8 +84,13 @@ export {
   applyFaProjectMediaMassEditInternalTypePatch,
   applyFaProjectMediaMassEditPreviewProbe,
   applyFaProjectMediaMassEditTypePatch,
+  buildFaProjectMediaListFilterKindOptions,
   buildFaProjectMediaMassEditSelectOptionLists,
   createFaProjectMediaMassEditRowsFromOnlineUrlsDraft,
+  faProjectMediaExternalTypeHelpKeys,
+  faProjectMediaInternalTypeHelpKeys,
+  faProjectMediaTypeHelpKeys,
+  filterFaProjectMediaListItems,
   hasFaProjectMediaOnlineUrlDraftContent,
   isFaProjectMediaExternalType,
   isFaProjectMediaInternalType,
@@ -88,11 +102,13 @@ export {
   markFaProjectMediaMassEditPreviewFailed,
   markFaProjectMediaMassEditPreviewLoaded,
   normalizeFaProjectMediaPanel,
+  prefixFaProjectMediaListFilterSubtypeOptions,
   readFaSelectInputObjectId,
   relayoutFaProjectMediaAudioControls,
   resolveFaProjectMediaDialogPersistent,
   resolveFaProjectMediaDialogTitleI18nKey,
   resolveFaProjectMediaDisplayNameFromUrl,
+  resolveFaProjectMediaLocalAddMediumLabelKey,
   resolveFaProjectMediaMassEditFieldEnablement,
   resolveFaProjectMediaMassEditPreviewUrl,
   resolveFaProjectMediaOpenPanel,

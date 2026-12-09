@@ -18,7 +18,7 @@ export interface I_faSqlNamedEntityRow {
   updated_at_ms: number
 }
 
-/** SQLite column layout for the media table (v11+ external embed body). */
+/** SQLite column layout for the media table (v12+ split local links). */
 export interface I_faSqlMediaRow {
   id: string
   display_name: string
@@ -27,7 +27,8 @@ export interface I_faSqlMediaRow {
   external_type: string
   external_link: string
   external_embed: string
-  internal_link: string
+  internal_link_in_project: string
+  internal_link_outside_project: string
   internal_embed: Uint8Array | null
   created_at_ms: number
   updated_at_ms: number

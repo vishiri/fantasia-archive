@@ -17,7 +17,8 @@ export function mapFaProjectMediaToMassEditRow (
     externalType,
     id,
     internalEmbed,
-    internalLink,
+    internalLinkInProject,
+    internalLinkOutsideProject,
     internalType,
     type,
     updatedAtMs
@@ -30,7 +31,8 @@ export function mapFaProjectMediaToMassEditRow (
     externalType,
     id,
     internalEmbed,
-    internalLink,
+    internalLinkInProject,
+    internalLinkOutsideProject,
     internalType,
     isNew: false,
     type,
@@ -60,7 +62,10 @@ function isPersistFieldDirty (
   if (draft.externalEmbed !== baseline.externalEmbed) {
     return true
   }
-  return draft.internalLink !== baseline.internalLink
+  if (draft.internalLinkInProject !== baseline.internalLinkInProject) {
+    return true
+  }
+  return draft.internalLinkOutsideProject !== baseline.internalLinkOutsideProject
 }
 
 /**

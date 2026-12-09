@@ -38,7 +38,8 @@ const sampleMedia: I_faProjectMedia = {
   externalType: 'linked',
   id: 'saved',
   internalEmbed: null,
-  internalLink: '',
+  internalLinkInProject: '',
+  internalLinkOutsideProject: '',
   internalType: 'linked_outside',
   type: 'external',
   updatedAtMs: 0

@@ -32,7 +32,8 @@ export interface I_faProjectMedia extends I_faProjectContentNamedEntity {
   externalType: T_faProjectMediaExternalType
   externalLink: string
   externalEmbed: string
-  internalLink: string
+  internalLinkInProject: string
+  internalLinkOutsideProject: string
   internalEmbed: Uint8Array | null
 }
 
@@ -50,7 +51,8 @@ export interface I_faProjectMediaUpsertItem {
   externalType: T_faProjectMediaExternalType
   externalLink: string
   externalEmbed: string
-  internalLink: string
+  internalLinkInProject: string
+  internalLinkOutsideProject: string
 }
 
 /** Which mass-edit cells are enabled for the row's type / subtype. */
@@ -58,7 +60,8 @@ export interface I_faProjectMediaMassEditFieldEnablement {
   externalEmbed: boolean
   externalLink: boolean
   externalType: boolean
-  internalLink: boolean
+  internalLinkInProject: boolean
+  internalLinkOutsideProject: boolean
   internalType: boolean
 }
 

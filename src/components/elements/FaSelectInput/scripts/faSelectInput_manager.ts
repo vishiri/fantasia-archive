@@ -28,6 +28,7 @@ import {
 import { createFaSelectInputApi } from './functions/createFaSelectInputApi'
 import { createUseFaSelectInput } from './functions/createUseFaSelectInput'
 import {
+  resolveFaSelectInputChipIconSize,
   resolveFaSelectInputObjectOptionLabel,
   resolveFaSelectInputOptionIconClass,
   resolveFaSelectInputOptionIconStyle,
@@ -38,6 +39,7 @@ export const shouldActivateFaSelectInputOnEnter = shouldAcceptFaEnterOutsideIme
 
 export {
   bindFaSelectInputOptionItemActivateProps,
+  resolveFaSelectInputChipIconSize,
   resolveFaSelectInputObjectOptionLabel,
   resolveFaSelectInputOptionIconClass,
   resolveFaSelectInputOptionIconStyle,

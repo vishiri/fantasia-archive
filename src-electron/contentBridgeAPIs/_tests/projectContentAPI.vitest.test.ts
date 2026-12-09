@@ -54,7 +54,8 @@ test('Test that projectContentAPI methods invoke expected IPC channels', async (
     externalLink: 'https://cdn.example.test/art.png',
     externalType: 'linked',
     id: SAMPLE_UUID,
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalType: '',
     type: 'external'
   }])
@@ -185,7 +186,8 @@ test('Test that projectContentAPI methods invoke expected IPC channels', async (
         externalLink: 'https://cdn.example.test/art.png',
         externalType: 'linked',
         id: SAMPLE_UUID,
-        internalLink: '',
+        internalLinkInProject: '',
+        internalLinkOutsideProject: '',
         internalType: '',
         type: 'external'
       }]

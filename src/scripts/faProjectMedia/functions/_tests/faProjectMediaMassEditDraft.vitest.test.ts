@@ -18,7 +18,8 @@ const sampleMedia: I_faProjectMedia = {
   externalType: 'linked',
   id: 'row-1',
   internalEmbed: null,
-  internalLink: '',
+  internalLinkInProject: '',
+  internalLinkOutsideProject: '',
   internalType: 'linked_outside',
   type: 'external',
   updatedAtMs: 22
@@ -47,7 +48,7 @@ test('Test that mapFaProjectMediaToMassEditRow copies persist fields with isNew 
   expect(row.externalType).toBe('linked')
   expect(row.externalLink).toBe('https://cdn.example.com/foo/bar.png')
   expect(row.externalEmbed).toBe('')
-  expect(row.internalLink).toBe('')
+  expect(row.internalLinkOutsideProject).toBe('')
   expect(row.internalEmbed).toBeNull()
   expect(row.createdAtMs).toBe(11)
   expect(row.updatedAtMs).toBe(22)
@@ -98,7 +99,12 @@ test('Test that isFaProjectMediaMassEditRowDirty follows persist fields only', (
     sampleRow({ externalEmbed: '<iframe></iframe>' }),
     baseline
   )).toBe(true)
-  expect(isFaProjectMediaMassEditRowDirty(sampleRow({ internalLink: 'doc-1' }), baseline)).toBe(true)
+  expect(isFaProjectMediaMassEditRowDirty(sampleRow({
+    internalLinkInProject: 'doc-1'
+  }), baseline)).toBe(true)
+  expect(isFaProjectMediaMassEditRowDirty(sampleRow({
+    internalLinkOutsideProject: 'doc-2'
+  }), baseline)).toBe(true)
   expect(isFaProjectMediaMassEditRowDirty(sampleRow({ createdAtMs: 99 }), baseline)).toBe(false)
   expect(isFaProjectMediaMassEditRowDirty(sampleRow({ updatedAtMs: 99 }), baseline)).toBe(false)
   expect(isFaProjectMediaMassEditRowDirty(sampleRow({ isNew: true }), baseline)).toBe(false)

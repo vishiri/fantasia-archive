@@ -25,14 +25,14 @@ const internalTypeOptions: I_faSelectInputObjectItem[] = [
     name: 'Embedded inside project file'
   },
   {
-    id: 'linked_outside',
-    icon: 'fa-solid fa-up-right-from-square',
-    name: 'Linked outside project folder'
-  },
-  {
     id: 'linked_in_project',
     icon: 'fa-solid fa-link',
     name: 'Linked inside project folder'
+  },
+  {
+    id: 'linked_outside',
+    icon: 'fa-solid fa-up-right-from-square',
+    name: 'Linked outside project folder'
   }
 ]
 
@@ -56,7 +56,8 @@ const externalRow: I_faProjectMediaMassEditRow = {
   internalType: 'linked_outside',
   externalType: 'linked',
   externalLink: 'https://cdn.example.com/foo/bar.png',
-  internalLink: '',
+  internalLinkInProject: '',
+  internalLinkOutsideProject: '',
   internalEmbed: null,
   externalEmbed: '',
   createdAtMs: 0,

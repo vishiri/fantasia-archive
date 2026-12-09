@@ -41,3 +41,22 @@ test('Test that applyFaProjectMediaTypeColumnsSchemaPatch adds media type column
   applyFaProjectMediaTypeColumnsSchemaPatch(secondDb)
   expect(execCalls).toHaveLength(FA_PROJECT_MEDIA_TYPE_COLUMN_NAMES.length)
 })
+
+test('Test that applyFaProjectMediaTypeColumnsSchemaPatch skips legacy internal_link when split columns exist', () => {
+  const execCalls: string[] = []
+  const db = {
+    exec: (sql: string) => {
+      execCalls.push(sql)
+    },
+    pragma: () => {
+      return [
+        { name: 'internal_link_in_project' },
+        { name: 'internal_link_outside_project' }
+      ]
+    }
+  }
+
+  applyFaProjectMediaTypeColumnsSchemaPatch(db)
+  expect(execCalls.some((sql) => sql.includes('internal_link TEXT'))).toBe(false)
+  expect(execCalls.some((sql) => sql.includes('internal_embed'))).toBe(true)
+})

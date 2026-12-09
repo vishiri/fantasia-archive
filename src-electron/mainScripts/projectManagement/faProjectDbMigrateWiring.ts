@@ -38,12 +38,16 @@ import {
   applyFaProjectMediaExternalEmbedV11SchemaPatch,
   rebuildFaProjectMediaTableForV11
 } from './projectDbContent/faProjectMediaExternalEmbedV11SchemaPatchWiring'
+import {
+  applyFaProjectMediaInternalLinksV12SchemaPatch,
+  rebuildFaProjectMediaTableForV12
+} from './projectDbContent/faProjectMediaInternalLinksV12SchemaPatchWiring'
 
 const OPTION_PROJECT_NAME = 'project_name'
 const OPTION_PROJECT_UUID = 'project_uuid'
 
-/** Current schema revision: flattened bootstrap + v2–v10 + v11 media external embed. */
-export const FA_PROJECT_USER_VERSION_SUPPORTED_MAX = 11
+/** Current schema revision: flattened bootstrap + v2–v11 + v12 split local media links. */
+export const FA_PROJECT_USER_VERSION_SUPPORTED_MAX = 12
 
 const applyFaProjectDocumentsHierarchySchemaPatch = createApplyFaProjectDocumentsHierarchySchemaPatch({
   documentsTableName: FA_PROJECT_TABLE_DOCUMENTS,
@@ -119,39 +123,36 @@ function applyFaProjectSchemaPatchesAtCurrentVersion (db: Database): void {
   applyFaProjectMediaTypeColumnsSchemaPatch(db)
   applyFaProjectMediaInternalTypeV10SchemaPatch(db)
   applyFaProjectMediaExternalEmbedV11SchemaPatch(db)
+  applyFaProjectMediaInternalLinksV12SchemaPatch(db)
   applyFaProjectOpenedDocumentsSchemaV1(db)
 }
 
-function migrateFaProjectSchemaV1ToV2 (db: Database): void {
+function commitFaProjectSchemaVersion (
+  db: Database,
+  version: number,
+  apply: (database: Database) => void
+): void {
   const runMigration = db.transaction(() => {
-    applyFaProjectDocumentCategorySchemaPatch(db)
-    db.pragma('user_version = 2')
+    apply(db)
+    db.pragma(`user_version = ${version}`)
   })
   runMigration()
+}
+
+function migrateFaProjectSchemaV1ToV2 (db: Database): void {
+  commitFaProjectSchemaVersion(db, 2, applyFaProjectDocumentCategorySchemaPatch)
 }
 
 function migrateFaProjectSchemaV2ToV3 (db: Database): void {
-  const runMigration = db.transaction(() => {
-    applyFaProjectDocumentStatusFlagsSchemaPatch(db)
-    db.pragma('user_version = 3')
-  })
-  runMigration()
+  commitFaProjectSchemaVersion(db, 3, applyFaProjectDocumentStatusFlagsSchemaPatch)
 }
 
 function migrateFaProjectSchemaV3ToV4 (db: Database): void {
-  const runMigration = db.transaction(() => {
-    applyFaProjectDocumentTreeOrderNumberSchemaPatch(db)
-    db.pragma('user_version = 4')
-  })
-  runMigration()
+  commitFaProjectSchemaVersion(db, 4, applyFaProjectDocumentTreeOrderNumberSchemaPatch)
 }
 
 function migrateFaProjectSchemaV4ToV5 (db: Database): void {
-  const runMigration = db.transaction(() => {
-    applyFaProjectDocumentExtraClassesSchemaPatch(db)
-    db.pragma('user_version = 5')
-  })
-  runMigration()
+  commitFaProjectSchemaVersion(db, 5, applyFaProjectDocumentExtraClassesSchemaPatch)
 }
 
 type T_faProjectTableInfoRow = {
@@ -173,51 +174,31 @@ function renameFaProjectWorldsColorPaletteColumnIfNeeded (db: Database): void {
 }
 
 function migrateFaProjectSchemaV5ToV6 (db: Database): void {
-  const runMigration = db.transaction(() => {
-    renameFaProjectWorldsColorPaletteColumnIfNeeded(db)
-    db.pragma('user_version = 6')
-  })
-  runMigration()
+  commitFaProjectSchemaVersion(db, 6, renameFaProjectWorldsColorPaletteColumnIfNeeded)
 }
 
 function migrateFaProjectSchemaV6ToV7 (db: Database): void {
-  const runMigration = db.transaction(() => {
-    applyFaProjectTagsSchemaPatch(db)
-    db.pragma('user_version = 7')
-  })
-  runMigration()
+  commitFaProjectSchemaVersion(db, 7, applyFaProjectTagsSchemaPatch)
 }
 
 function migrateFaProjectSchemaV7ToV8 (db: Database): void {
-  const runMigration = db.transaction(() => {
-    applyFaProjectDocumentLastOpenedSchemaPatch(db)
-    db.pragma('user_version = 8')
-  })
-  runMigration()
+  commitFaProjectSchemaVersion(db, 8, applyFaProjectDocumentLastOpenedSchemaPatch)
 }
 
 function migrateFaProjectSchemaV8ToV9 (db: Database): void {
-  const runMigration = db.transaction(() => {
-    applyFaProjectMediaTypeColumnsSchemaPatch(db)
-    db.pragma('user_version = 9')
-  })
-  runMigration()
+  commitFaProjectSchemaVersion(db, 9, applyFaProjectMediaTypeColumnsSchemaPatch)
 }
 
 function migrateFaProjectSchemaV9ToV10 (db: Database): void {
-  const runMigration = db.transaction(() => {
-    rebuildFaProjectMediaTableForV10(db)
-    db.pragma('user_version = 10')
-  })
-  runMigration()
+  commitFaProjectSchemaVersion(db, 10, rebuildFaProjectMediaTableForV10)
 }
 
 function migrateFaProjectSchemaV10ToV11 (db: Database): void {
-  const runMigration = db.transaction(() => {
-    rebuildFaProjectMediaTableForV11(db)
-    db.pragma('user_version = 11')
-  })
-  runMigration()
+  commitFaProjectSchemaVersion(db, 11, rebuildFaProjectMediaTableForV11)
+}
+
+function migrateFaProjectSchemaV11ToV12 (db: Database): void {
+  commitFaProjectSchemaVersion(db, 12, rebuildFaProjectMediaTableForV12)
 }
 
 const FA_PROJECT_SCHEMA_CLIMB_STEPS = [
@@ -230,7 +211,8 @@ const FA_PROJECT_SCHEMA_CLIMB_STEPS = [
   migrateFaProjectSchemaV7ToV8,
   migrateFaProjectSchemaV8ToV9,
   migrateFaProjectSchemaV9ToV10,
-  migrateFaProjectSchemaV10ToV11
+  migrateFaProjectSchemaV10ToV11,
+  migrateFaProjectSchemaV11ToV12
 ]
 
 function climbFaProjectSchemaFromVersion (db: Database, startVer: number): void {

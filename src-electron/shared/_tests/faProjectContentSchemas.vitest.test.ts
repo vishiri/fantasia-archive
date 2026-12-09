@@ -92,7 +92,8 @@ test('Test that project content schema parsers accept valid payloads', () => {
       externalLink: 'https://cdn.example.test/pic.png',
       externalType: 'embed',
       id: SAMPLE_UUID,
-      internalLink: '',
+      internalLinkInProject: '',
+      internalLinkOutsideProject: '',
       internalType: '',
       type: 'external'
     }]
@@ -105,7 +106,8 @@ test('Test that project content schema parsers accept valid payloads', () => {
     externalType: '',
     externalLink: '',
     externalEmbed: '',
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalEmbed: null,
     createdAtMs: 1,
     updatedAtMs: 2
@@ -118,7 +120,8 @@ test('Test that project content schema parsers accept valid payloads', () => {
     externalType: 'linked',
     externalLink: 'https://example.test/a',
     externalEmbed: '',
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalEmbed: new Uint8Array([9]),
     createdAtMs: 1,
     updatedAtMs: 2
@@ -131,7 +134,8 @@ test('Test that project content schema parsers accept valid payloads', () => {
     externalType: 'embed',
     externalLink: '',
     externalEmbed: '<iframe src="https://www.youtube.com/embed/x"></iframe>',
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalEmbed: null,
     createdAtMs: 1,
     updatedAtMs: 2

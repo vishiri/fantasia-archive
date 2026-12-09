@@ -41,7 +41,8 @@ function mapFaProjectMediaToMassEditRow (item: I_faProjectMedia): I_faProjectMed
     externalType: item.externalType,
     id: item.id,
     internalEmbed: item.internalEmbed,
-    internalLink: item.internalLink,
+    internalLinkInProject: item.internalLinkInProject,
+    internalLinkOutsideProject: item.internalLinkOutsideProject,
     internalType: item.internalType,
     isNew: false,
     type: item.type,
@@ -83,7 +84,8 @@ const sampleItem: I_faProjectMedia = {
   externalType: 'linked',
   id: 'row-1',
   internalEmbed: null,
-  internalLink: '',
+  internalLinkInProject: '',
+  internalLinkOutsideProject: '',
   internalType: 'linked_outside',
   type: 'external',
   updatedAtMs: 0
@@ -393,7 +395,8 @@ test('Test that bindDialogProjectMediaSingleEdit opens slide and save reloads li
         externalLink: row.externalLink,
         externalType: row.externalType,
         id: row.id,
-        internalLink: row.internalLink,
+        internalLinkInProject: row.internalLinkInProject,
+        internalLinkOutsideProject: row.internalLinkOutsideProject,
         internalType: row.internalType,
         type: row.type
       }
@@ -541,7 +544,8 @@ test('Test that bindDialogProjectMediaSingleEdit slide nav and stay save', async
         externalLink: row.externalLink,
         externalType: row.externalType,
         id: row.id,
-        internalLink: row.internalLink,
+        internalLinkInProject: row.internalLinkInProject,
+        internalLinkOutsideProject: row.internalLinkOutsideProject,
         internalType: row.internalType,
         type: row.type
       }

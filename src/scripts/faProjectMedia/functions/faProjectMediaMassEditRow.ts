@@ -14,7 +14,8 @@ const internalTypeLinkedInProject: T_faProjectMediaInternalType = 'linked_in_pro
 const externalTypeLinked: T_faProjectMediaExternalType = 'linked'
 const externalTypeEmbed: T_faProjectMediaExternalType = 'embed'
 const emptyDisplayName = ''
-const emptyInternalLink = ''
+const emptyInternalLinkInProject = ''
+const emptyInternalLinkOutsideProject = ''
 const emptyExternalEmbed = ''
 const createdAtMs = 0
 const updatedAtMs = 0
@@ -93,7 +94,8 @@ export function createFaProjectMediaMassEditRowFromOnlineUrl (deps: {
   const externalType = externalTypeLinked
   const externalLink = deps.url
   const externalEmbed = emptyExternalEmbed
-  const internalLink = emptyInternalLink
+  const internalLinkInProject = emptyInternalLinkInProject
+  const internalLinkOutsideProject = emptyInternalLinkOutsideProject
   const internalEmbed = null
   return {
     id,
@@ -103,7 +105,8 @@ export function createFaProjectMediaMassEditRowFromOnlineUrl (deps: {
     externalType,
     externalLink,
     externalEmbed,
-    internalLink,
+    internalLinkInProject,
+    internalLinkOutsideProject,
     internalEmbed,
     createdAtMs,
     updatedAtMs,
@@ -139,8 +142,31 @@ export function appendFaProjectMediaMassEditIntakeRows (
  * URL shown in the mass-edit preview: External link or Internal link by Type.
  * Embed rows have no URL field on screen.
  */
+function resolveFaProjectMediaInternalPreviewUrl (
+  row: Pick<
+    I_faProjectMediaMassEditRow,
+    'internalLinkInProject' | 'internalLinkOutsideProject' | 'internalType'
+  >
+): string {
+  if (row.internalType === internalTypeLinkedInProject) {
+    return row.internalLinkInProject.trim()
+  }
+  if (row.internalType === internalTypeLinkedOutside) {
+    return row.internalLinkOutsideProject.trim()
+  }
+  return emptyDisplayName
+}
+
 export function resolveFaProjectMediaMassEditPreviewUrl (
-  row: Pick<I_faProjectMediaMassEditRow, 'externalLink' | 'externalType' | 'internalLink' | 'type'>
+  row: Pick<
+    I_faProjectMediaMassEditRow,
+    | 'externalLink'
+    | 'externalType'
+    | 'internalLinkInProject'
+    | 'internalLinkOutsideProject'
+    | 'internalType'
+    | 'type'
+  >
 ): string {
   if (row.type === mediaTypeExternal && row.externalType === externalTypeEmbed) {
     return emptyDisplayName
@@ -148,7 +174,7 @@ export function resolveFaProjectMediaMassEditPreviewUrl (
   if (row.type === mediaTypeExternal) {
     return row.externalLink.trim()
   }
-  return row.internalLink.trim()
+  return resolveFaProjectMediaInternalPreviewUrl(row)
 }
 
 export function resolveFaProjectMediaMassEditFieldEnablement (
@@ -158,17 +184,16 @@ export function resolveFaProjectMediaMassEditFieldEnablement (
   const isExternal = row.type === mediaTypeExternal
   const internalType = isInternal
   const externalType = isExternal
-  const internalLink = isInternal && (
-    row.internalType === internalTypeLinkedOutside ||
-    row.internalType === internalTypeLinkedInProject
-  )
+  const internalLinkInProject = isInternal && row.internalType === internalTypeLinkedInProject
+  const internalLinkOutsideProject = isInternal && row.internalType === internalTypeLinkedOutside
   const externalLink = isExternal && row.externalType === externalTypeLinked
   const externalEmbed = isExternal && row.externalType === externalTypeEmbed
   return {
     externalEmbed,
     externalLink,
     externalType,
-    internalLink,
+    internalLinkInProject,
+    internalLinkOutsideProject,
     internalType
   }
 }

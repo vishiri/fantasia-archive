@@ -28,7 +28,8 @@ function sampleItems () {
     externalLink: 'https://cdn.example.test/art.png',
     externalType: 'linked' as const,
     id: SAMPLE_UUID,
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalType: '' as const,
     type: 'external' as const
   }]

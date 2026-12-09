@@ -11,6 +11,16 @@ const { runFaActionAwaitMock } = vi.hoisted(() => {
   }
 })
 
+vi.mock('vue-i18n', () => {
+  return {
+    useI18n: () => {
+      return {
+        t: (key: string) => key
+      }
+    }
+  }
+})
+
 vi.mock('app/src/scripts/actionManager/faActionManagerRun_manager', () => {
   return {
     runFaActionAwait: runFaActionAwaitMock
@@ -222,6 +232,8 @@ test('Test that DialogProjectMedia renders shell for ProjectMedia input', async 
   await searchInput.setValue('needle')
   await flushPromises()
   expect((searchInput.element as HTMLInputElement).value).toBe('needle')
+  await w.get('[data-test-locator="dialogProjectMedia-listAddNew"]').trigger('click')
+  expect(w.getComponent(DialogProjectMediaPanelsColumn).props('selectedPanel')).toBe('mediaAdd')
   await w.get('[data-test-locator="dialogProjectMedia-button-close"]').trigger('click')
   w.unmount()
 })
@@ -575,7 +587,8 @@ test('Test that DialogProjectMedia fills the list grid from listMedia', async ()
     externalType: 'linked',
     id: 'saved',
     internalEmbed: null,
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalType: 'linked_outside',
     type: 'external',
     updatedAtMs: 0
@@ -635,7 +648,8 @@ test('Test that DialogProjectMedia list select opens the single-edit slide', asy
     externalType: 'linked',
     id: 'saved',
     internalEmbed: null,
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalType: 'linked_outside',
     type: 'external',
     updatedAtMs: 0
@@ -664,7 +678,8 @@ test('Test that DialogProjectMedia list select opens the single-edit slide', asy
       externalType: listed.externalType,
       id: listed.id,
       internalEmbed: listed.internalEmbed,
-      internalLink: listed.internalLink,
+      internalLinkInProject: listed.internalLinkInProject,
+      internalLinkOutsideProject: listed.internalLinkOutsideProject,
       internalType: listed.internalType,
       isNew: false,
       type: listed.type,
@@ -679,7 +694,8 @@ test('Test that DialogProjectMedia list select opens the single-edit slide', asy
     externalType: listed.externalType,
     id: listed.id,
     internalEmbed: listed.internalEmbed,
-    internalLink: listed.internalLink,
+    internalLinkInProject: listed.internalLinkInProject,
+    internalLinkOutsideProject: listed.internalLinkOutsideProject,
     internalType: listed.internalType,
     isNew: false,
     type: listed.type,
@@ -709,7 +725,8 @@ test('Test that DialogProjectMedia Escape blurs a focused field before closing t
     externalType: 'linked',
     id: 'saved',
     internalEmbed: null,
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalType: 'linked_outside',
     type: 'external',
     updatedAtMs: 0

@@ -3,6 +3,7 @@ import { expect, test, vi } from 'vitest'
 import type { I_faColorGlyphCssCustomProperties } from 'app/types/I_faColorContrast'
 
 import {
+  resolveFaSelectInputChipIconSize,
   resolveFaSelectInputObjectOptionLabel,
   resolveFaSelectInputOptionIconClass,
   resolveFaSelectInputOptionIconStyle,
@@ -13,6 +14,14 @@ import {
  * resolveFaSelectInputObjectOptionLabel
  * Strings return as-is; objects use name.
  */
+test('Test that resolveFaSelectInputChipIconSize uses FA 1.0 chip sizes', () => {
+  expect(resolveFaSelectInputChipIconSize('fa-solid fa-up-right-from-square')).toBe('15px')
+  expect(resolveFaSelectInputChipIconSize('fas fa-folder')).toBe('15px')
+  expect(resolveFaSelectInputChipIconSize('fab fa-github')).toBe('15px')
+  expect(resolveFaSelectInputChipIconSize('mdi-file')).toBe('20px')
+  expect(resolveFaSelectInputChipIconSize('audio_file')).toBe('20px')
+})
+
 test('Test that resolveFaSelectInputObjectOptionLabel returns string or object name', () => {
   expect(resolveFaSelectInputObjectOptionLabel('Venus')).toBe('Venus')
   expect(resolveFaSelectInputObjectOptionLabel({

@@ -19,6 +19,7 @@
           :is-single-edit-save-disabled="isSingleEditSaveDisabled"
           :list-media-items="listMediaItems"
           :selected-panel="selectedPanel"
+          @add-new="selectedPanel = 'mediaAdd'"
           @add-online-media="showAddOnlineUrlsPanel"
           @select-list-item="openSingleEditSlide"
           @single-edit-close="closeSingleEditDialog"

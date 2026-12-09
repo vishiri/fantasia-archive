@@ -20,6 +20,13 @@
     min-width: $dialogProjectMedia-massEditCellInput-minWidth;
   }
 
+  &__localAddMedium {
+    align-self: center;
+    margin-top: $dialogProjectMedia-localAddMedium-marginTop;
+    min-height: $dialogProjectMedia-cardActions-button-minHeight;
+    padding: $dialogProjectMedia-cardActions-button-paddingY $dialogProjectMedia-cardActions-button-paddingX;
+  }
+
   &__embedBody {
     width: 100%;
 

@@ -15,29 +15,12 @@
           :label="$t('dialogs.projectMedia.titleList')"
           test-locator="dialogProjectMedia-title-mediaList"
         />
-        <!-- Media list: search + thumbnail grid -->
-        <div class="dialogProjectMedia__listPanel hasScrollbar">
-          <div class="dialogProjectMedia__listHeader">
-            <div class="dialogProjectMedia__searchWrapper">
-              <q-input
-                v-model="searchQuery"
-                dense
-                dark
-                class="dialogProjectMedia__searchInput"
-                data-test-locator="dialogProjectMedia-search"
-                :placeholder="$t('dialogs.projectMedia.searchPlaceholder')"
-              >
-                <template #prepend>
-                  <q-icon name="search" />
-                </template>
-              </q-input>
-            </div>
-          </div>
-          <DialogProjectMediaListGrid
-            :items="props.listMediaItems"
-            @select-item="emit('selectListItem', $event)"
-          />
-        </div>
+        <DialogProjectMediaListPanel
+          v-model:search-query="searchQuery"
+          :items="props.listMediaItems"
+          @add-new="emit('addNew')"
+          @select-item="emit('selectListItem', $event)"
+        />
       </q-tab-panel>
       <q-tab-panel
         :name="addPanelKey"
@@ -167,7 +150,7 @@ import type {
 
 import { nextTick, ref, watch } from 'vue'
 
-import DialogProjectMediaListGrid from './DialogProjectMediaListGrid.vue'
+import DialogProjectMediaListPanel from './DialogProjectMediaListPanel.vue'
 import DialogProjectMediaMassEditList from './DialogProjectMediaMassEditList.vue'
 import DialogProjectMediaSingleEditPanel from './DialogProjectMediaSingleEditPanel.vue'
 import DialogProjectMediaSlideTitle from './DialogProjectMediaSlideTitle.vue'
@@ -186,6 +169,7 @@ const props = withDefaults(defineProps<{
 })
 
 const emit = defineEmits<{
+  addNew: []
   addOnlineMedia: []
   selectListItem: [item: I_faProjectMedia]
   singleEditClose: []

@@ -25,6 +25,25 @@ export function shouldShowFaSelectInputInlineSelection (
   return opt !== null && opt.id.length > 0
 }
 
+const faSelectInputChipIconSizeFontAwesome = '15px'
+const faSelectInputChipIconSizeDefault = '20px'
+
+/**
+ * FA 1.0 chip icons: Font Awesome at 15px, other icon fonts at 20px.
+ */
+export function resolveFaSelectInputChipIconSize (iconName: string): string {
+  if (
+    iconName.includes('fa-solid') ||
+    iconName.includes('fa-regular') ||
+    iconName.includes('fa-brands') ||
+    iconName.includes('fas') ||
+    iconName.includes('fab')
+  ) {
+    return faSelectInputChipIconSizeFontAwesome
+  }
+  return faSelectInputChipIconSizeDefault
+}
+
 /**
  * fa-color-glyph on object options so fantasy shading applies (custom color or SCSS default base).
  */

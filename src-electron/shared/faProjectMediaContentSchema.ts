@@ -71,7 +71,8 @@ export const faProjectMediaPersistedRowSchema = z.object({
   externalType: z.enum(['', 'embed', 'linked']),
   externalLink: z.string(),
   externalEmbed: z.string(),
-  internalLink: z.string(),
+  internalLinkInProject: z.string(),
+  internalLinkOutsideProject: z.string(),
   internalEmbed: z.instanceof(Uint8Array).nullable(),
   createdAtMs: z.number(),
   updatedAtMs: z.number()
@@ -89,7 +90,8 @@ export const faProjectMediaUpsertItemSchema = z.object({
   externalType: z.enum(['', 'embed', 'linked']),
   externalLink: z.string(),
   externalEmbed: z.string(),
-  internalLink: z.string()
+  internalLinkInProject: z.string(),
+  internalLinkOutsideProject: z.string()
 }).strict()
 
 export const faProjectMediaUpsertPayloadSchema = z.object({

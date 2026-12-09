@@ -20,7 +20,8 @@ const stubMediaShape = {
   externalType: '',
   externalLink: '',
   externalEmbed: '',
-  internalLink: '',
+  internalLinkInProject: '',
+  internalLinkOutsideProject: '',
   internalEmbed: null,
   createdAtMs: 0,
   updatedAtMs: 0
@@ -107,7 +108,8 @@ test('Test that createFaProjectContentBridgeHarnessStub update and set methods r
     externalLink: '',
     externalType: '',
     id: STUB_UUID,
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalType: '',
     type: 'external'
   }])).resolves.toEqual({ items: [stubMediaShape] })

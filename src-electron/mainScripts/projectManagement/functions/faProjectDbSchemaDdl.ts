@@ -21,8 +21,15 @@ export const FA_PROJECT_MEDIA_EXTERNAL_LINK_COLUMN = 'external_link'
 /** media.external_embed: iframe / embed HTML body, or empty */
 export const FA_PROJECT_MEDIA_EXTERNAL_EMBED_COLUMN = 'external_embed'
 
-/** media.internal_link: path or URL, or empty */
+/** Legacy media.internal_link through v11. Split in v12. */
 export const FA_PROJECT_MEDIA_INTERNAL_LINK_COLUMN = 'internal_link'
+
+/** media.internal_link_in_project: path inside the project folder, or empty */
+export const FA_PROJECT_MEDIA_INTERNAL_LINK_IN_PROJECT_COLUMN = 'internal_link_in_project'
+
+/** media.internal_link_outside_project: path outside the project folder, or empty */
+export const FA_PROJECT_MEDIA_INTERNAL_LINK_OUTSIDE_PROJECT_COLUMN =
+  'internal_link_outside_project'
 
 /** media.internal_embed: BLOB bytes or NULL */
 export const FA_PROJECT_MEDIA_INTERNAL_EMBED_COLUMN = 'internal_embed'
@@ -41,16 +48,6 @@ export const FA_PROJECT_MEDIA_INTERNAL_TYPE_CHECK_SQL =
 /** media.external_type CHECK (v11). */
 export const FA_PROJECT_MEDIA_EXTERNAL_TYPE_CHECK_SQL =
   `(${FA_PROJECT_MEDIA_EXTERNAL_TYPE_COLUMN} IN ('', 'linked', 'embed'))`
-
-/** SELECT list for full media rows (unaliased). */
-export const FA_PROJECT_MEDIA_SELECT_SQL =
-  'id, display_name, type, internal_type, external_type, external_link, ' +
-  'external_embed, internal_link, internal_embed, created_at_ms, updated_at_ms'
-
-/** SELECT list for full media rows aliased as m (document_media joins). */
-export const FA_PROJECT_MEDIA_SELECT_SQL_ALIASED_M =
-  'm.id, m.display_name, m.type, m.internal_type, m.external_type, m.external_link, ' +
-  'm.external_embed, m.internal_link, m.internal_embed, m.created_at_ms, m.updated_at_ms'
 
 export const FA_PROJECT_TABLE_DOCUMENT_MEDIA = 'document_media'
 export const FA_PROJECT_TABLE_TAGS = 'tags'
@@ -266,7 +263,8 @@ CREATE TABLE IF NOT EXISTS ${FA_PROJECT_TABLE_MEDIA} (
   CHECK ${FA_PROJECT_MEDIA_EXTERNAL_TYPE_CHECK_SQL},
   ${FA_PROJECT_MEDIA_EXTERNAL_LINK_COLUMN} TEXT NOT NULL DEFAULT '',
   ${FA_PROJECT_MEDIA_EXTERNAL_EMBED_COLUMN} TEXT NOT NULL DEFAULT '',
-  ${FA_PROJECT_MEDIA_INTERNAL_LINK_COLUMN} TEXT NOT NULL DEFAULT '',
+  ${FA_PROJECT_MEDIA_INTERNAL_LINK_IN_PROJECT_COLUMN} TEXT NOT NULL DEFAULT '',
+  ${FA_PROJECT_MEDIA_INTERNAL_LINK_OUTSIDE_PROJECT_COLUMN} TEXT NOT NULL DEFAULT '',
   ${FA_PROJECT_MEDIA_INTERNAL_EMBED_COLUMN} BLOB,
   created_at_ms INTEGER NOT NULL,
   updated_at_ms INTEGER NOT NULL

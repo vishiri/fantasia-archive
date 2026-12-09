@@ -276,7 +276,8 @@ test('Test that every project content IPC handler runs through runWithFaProjectD
       externalLink: 'https://cdn.example.test/m.png',
       externalType: 'linked',
       id: SAMPLE_UUID,
-      internalLink: '',
+      internalLinkInProject: '',
+      internalLinkOutsideProject: '',
       internalType: '',
       type: 'external'
     }]

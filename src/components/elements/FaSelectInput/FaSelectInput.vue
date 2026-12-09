@@ -58,8 +58,8 @@
             class="q-mr-xs"
             :class="resolveFaSelectInputOptionIconClass(scope.opt)"
             :name="resolveOptionIcon(scope.opt) ?? undefined"
+            :size="resolveFaSelectInputChipIconSize(resolveOptionIcon(scope.opt) ?? '')"
             :style="resolveFaSelectInputOptionIconStyle(scope.opt, buildFaSelectInputOptionIconStyle) ?? undefined"
-            size="16px"
           />
           {{ resolveFaSelectInputObjectOptionLabel(scope.opt) }}
         </q-chip>
@@ -136,6 +136,7 @@ import {
 
 import {
   buildFaSelectInputOptionIconStyle,
+  resolveFaSelectInputChipIconSize,
   resolveFaSelectInputObjectOptionLabel,
   resolveFaSelectInputOptionIconClass,
   resolveFaSelectInputOptionIconStyle,

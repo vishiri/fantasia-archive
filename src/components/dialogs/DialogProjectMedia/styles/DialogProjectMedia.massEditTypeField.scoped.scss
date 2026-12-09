@@ -1,0 +1,20 @@
+.dialogProjectMediaMassEditTypeField {
+  align-items: center;
+  display: flex;
+  gap: $dialogProjectMedia-massEditBlock-innerGap;
+  min-width: 0;
+
+  &__help {
+    flex: 0 0 auto;
+    margin-right: $dialogProjectMedia-typeHelp-marginRight;
+  }
+
+  &__helpLine {
+    margin-top: $dialogProjectMedia-typeHelp-lineGap;
+  }
+
+  &__select {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}

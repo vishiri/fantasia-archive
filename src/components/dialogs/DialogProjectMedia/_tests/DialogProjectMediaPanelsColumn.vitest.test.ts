@@ -1,6 +1,16 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { defineComponent } from 'vue'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
+
+vi.mock('vue-i18n', () => {
+  return {
+    useI18n: () => {
+      return {
+        t: (key: string) => key
+      }
+    }
+  }
+})
 
 import type { I_faProjectMedia } from 'app/types/I_faProjectMediaDomain'
 
@@ -155,6 +165,13 @@ test('Test that DialogProjectMediaPanelsColumn renders list search, edit titles,
     .toBe('dialogs.projectMedia.titleMassEdit')
   expect(w.find('[data-test-locator="dialogProjectMedia-panelTitle-mediaAdd"]').exists()).toBe(false)
   expect(w.find('[data-test-locator="dialogProjectMedia-search"]').exists()).toBe(true)
+  expect(w.get('[data-test-locator="dialogProjectMedia-listAddNew"]').text())
+    .toBe('dialogs.projectMedia.listAddNewButton')
+  expect(w.get('[data-test-locator="dialogProjectMedia-listAddNew"]').attributes('icon'))
+    .toBe('mdi-plus')
+  expect(w.find('[data-test-locator="dialogProjectMedia-listFilterType"]').exists()).toBe(true)
+  expect(w.find('[data-test-locator="dialogProjectMedia-listFilterSubtype"]').exists()).toBe(true)
+  expect(w.find('[data-test-locator="dialogProjectMedia-listFilterKind"]').exists()).toBe(true)
   expect(w.find('[data-test-locator="dialogProjectMedia-addDropZone"]').exists()).toBe(true)
   expect(w.find('[data-test-locator="dialogProjectMedia-addOfflineMediaButton"]').exists()).toBe(true)
   expect(w.find('[data-test-locator="dialogProjectMedia-addOnlineMediaButton"]').exists()).toBe(true)
@@ -363,7 +380,8 @@ test('Test that DialogProjectMediaPanelsColumn renders list thumbs from listMedi
           externalType: 'linked',
           id: 'saved',
           internalEmbed: null,
-          internalLink: '',
+          internalLinkInProject: '',
+          internalLinkOutsideProject: '',
           internalType: 'linked_outside',
           type: 'external',
           updatedAtMs: 0
@@ -387,7 +405,8 @@ test('Test that DialogProjectMediaPanelsColumn list grid selectItem emits select
     externalType: 'linked',
     id: 'saved',
     internalEmbed: null,
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalType: 'linked_outside',
     type: 'external',
     updatedAtMs: 0
@@ -432,7 +451,8 @@ test('Test that DialogProjectMediaPanelsColumn single-edit footer emits close an
     externalType: 'linked',
     id: 'draft',
     internalEmbed: null,
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalType: 'linked_outside',
     isNew: false,
     type: 'external',

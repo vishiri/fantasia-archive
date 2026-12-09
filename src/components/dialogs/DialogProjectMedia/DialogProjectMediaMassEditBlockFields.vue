@@ -18,66 +18,74 @@
         'dialogProjectMediaMassEditBlockFields__typeRow--stack': stackTypeRow
       }"
     >
-      <FaSelectInput
-        :model-value="selectOptionById(typeOptions, row.type)"
-        :chip-removable="false"
-        dark
+      <DialogProjectMediaMassEditTypeField
         :dense="fieldDense"
-        filled
+        field-locator="type"
+        :help-keys="faProjectMediaTypeHelpKeys"
         :label="$t('dialogs.projectMedia.massEditColumnType')"
-        mode="otherType"
+        :locator-prefix="locatorPrefix ?? 'dialogProjectMedia-massEdit'"
+        :model-value="selectOptionById(typeOptions, row.type)"
         :options="typeOptions"
-        :popup-content-class="selectMenuClass"
-        selection-presentation="inline"
-        :test-locator="`${locatorPrefix}-type-${row.id}`"
+        :row-id="row.id"
+        :select-menu-class="selectMenuClass"
+        :show-help="stackTypeRow === true"
         @update:model-value="patchType"
       />
-      <FaSelectInput
+      <DialogProjectMediaMassEditTypeField
         v-if="isInternal"
-        :disable="!fieldEnablement.internalType"
-        :model-value="selectOptionById(internalTypeOptions, row.internalType)"
-        :chip-removable="false"
-        dark
         :dense="fieldDense"
-        filled
+        :disable="!fieldEnablement.internalType"
+        field-locator="internalType"
+        :help-keys="faProjectMediaInternalTypeHelpKeys"
         :label="$t('dialogs.projectMedia.massEditColumnInternalType')"
-        mode="otherType"
+        :locator-prefix="locatorPrefix ?? 'dialogProjectMedia-massEdit'"
+        :model-value="selectOptionById(internalTypeOptions, row.internalType)"
         :options="internalTypeOptions"
-        :popup-content-class="selectMenuClass"
-        selection-presentation="inline"
-        :test-locator="`${locatorPrefix}-internalType-${row.id}`"
+        :row-id="row.id"
+        :select-menu-class="selectMenuClass"
+        :show-help="stackTypeRow === true"
         @update:model-value="patchInternalType"
       />
-      <FaSelectInput
+      <DialogProjectMediaMassEditTypeField
         v-else
-        :disable="!fieldEnablement.externalType"
-        :model-value="selectOptionById(externalTypeOptions, row.externalType)"
-        :chip-removable="false"
-        dark
         :dense="fieldDense"
-        filled
+        :disable="!fieldEnablement.externalType"
+        field-locator="externalType"
+        :help-keys="faProjectMediaExternalTypeHelpKeys"
         :label="$t('dialogs.projectMedia.massEditColumnExternalType')"
-        mode="otherType"
+        :locator-prefix="locatorPrefix ?? 'dialogProjectMedia-massEdit'"
+        :model-value="selectOptionById(externalTypeOptions, row.externalType)"
         :options="externalTypeOptions"
-        :popup-content-class="selectMenuClass"
-        selection-presentation="inline"
-        :test-locator="`${locatorPrefix}-externalType-${row.id}`"
+        :row-id="row.id"
+        :select-menu-class="selectMenuClass"
+        :show-help="stackTypeRow === true"
         @update:model-value="patchExternalType"
       />
     </div>
 
     <q-input
-      v-if="isInternal"
-      v-model="internalLink"
+      v-if="fieldEnablement.internalLinkInProject"
+      v-model="internalLinkInProject"
       class="dialogProjectMediaMassEditBlockFields__cellInput"
       color="primary-bright"
       dark
       :dense="fieldDense"
-      :disable="!fieldEnablement.internalLink"
       filled
       hide-bottom-space
-      :label="$t('dialogs.projectMedia.massEditColumnInternalLink')"
-      :data-test-locator="`${locatorPrefix}-internalLink-${row.id}`"
+      :label="$t('dialogs.projectMedia.massEditColumnInternalLinkInProject')"
+      :data-test-locator="`${locatorPrefix}-internalLinkInProject-${row.id}`"
+    />
+    <q-input
+      v-else-if="fieldEnablement.internalLinkOutsideProject"
+      v-model="internalLinkOutsideProject"
+      class="dialogProjectMediaMassEditBlockFields__cellInput"
+      color="primary-bright"
+      dark
+      :dense="fieldDense"
+      filled
+      hide-bottom-space
+      :label="$t('dialogs.projectMedia.massEditColumnInternalLinkOutsideProject')"
+      :data-test-locator="`${locatorPrefix}-internalLinkOutsideProject-${row.id}`"
     />
     <q-input
       v-else-if="fieldEnablement.externalEmbed"
@@ -94,7 +102,7 @@
       type="textarea"
     />
     <q-input
-      v-else
+      v-else-if="!isInternal"
       v-model="externalLink"
       class="dialogProjectMediaMassEditBlockFields__cellInput"
       color="primary-bright"
@@ -106,6 +114,16 @@
       :label="$t('dialogs.projectMedia.massEditColumnExternalLink')"
       :data-test-locator="`${locatorPrefix}-externalLink-${row.id}`"
     />
+    <q-btn
+      v-if="localAddMediumLabelKey.length > 0"
+      class="dialogProjectMediaMassEditBlockFields__localAddMedium"
+      color="primary-bright"
+      :data-test-locator="`${locatorPrefix}-localAddMedium-${row.id}`"
+      icon="mdi-plus"
+      :label="$t(localAddMediumLabelKey)"
+      no-wrap
+      outline
+    />
   </div>
 </template>
 
@@ -114,11 +132,15 @@ import type { I_faProjectMediaMassEditRow } from 'app/types/I_faProjectMediaDoma
 import type { I_faSelectInputObjectItem } from 'app/types/I_faSelectInput'
 import { computed } from 'vue'
 
-import FaSelectInput from 'app/src/components/elements/FaSelectInput/FaSelectInput.vue'
+import DialogProjectMediaMassEditTypeField from './DialogProjectMediaMassEditTypeField.vue'
 import {
   applyFaProjectMediaMassEditExternalTypePatch,
   applyFaProjectMediaMassEditInternalTypePatch,
   applyFaProjectMediaMassEditTypePatch,
+  faProjectMediaExternalTypeHelpKeys,
+  faProjectMediaInternalTypeHelpKeys,
+  faProjectMediaTypeHelpKeys,
+  resolveFaProjectMediaLocalAddMediumLabelKey,
   resolveFaProjectMediaMassEditFieldEnablement,
   selectFaProjectMediaMassEditOptionById
 } from 'app/src/scripts/faProjectMedia/faProjectMedia_manager'
@@ -162,6 +184,10 @@ const fieldEnablement = computed(() => {
   return resolveFaProjectMediaMassEditFieldEnablement(row.value)
 })
 
+const localAddMediumLabelKey = computed(() => {
+  return resolveFaProjectMediaLocalAddMediumLabelKey(row.value)
+})
+
 const displayName = computed({
   get (): string {
     return row.value.displayName
@@ -174,14 +200,26 @@ const displayName = computed({
   }
 })
 
-const internalLink = computed({
+const internalLinkInProject = computed({
   get (): string {
-    return row.value.internalLink
+    return row.value.internalLinkInProject
   },
   set (value: string): void {
     row.value = {
       ...row.value,
-      internalLink: value
+      internalLinkInProject: value
+    }
+  }
+})
+
+const internalLinkOutsideProject = computed({
+  get (): string {
+    return row.value.internalLinkOutsideProject
+  },
+  set (value: string): void {
+    row.value = {
+      ...row.value,
+      internalLinkOutsideProject: value
     }
   }
 })

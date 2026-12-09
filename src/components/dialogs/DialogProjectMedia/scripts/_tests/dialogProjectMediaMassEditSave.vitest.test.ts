@@ -18,7 +18,8 @@ function sampleRow (): I_faProjectMediaMassEditRow {
     externalType: 'linked',
     id: 'a',
     internalEmbed: null,
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalType: 'linked_outside',
     isNew: true,
     type: 'external',
@@ -44,7 +45,8 @@ test('Test that persistDialogProjectMediaMassEdit list success clears rows', asy
       externalLink: row.externalLink,
       externalType: row.externalType,
       id: row.id,
-      internalLink: row.internalLink,
+      internalLinkInProject: row.internalLinkInProject,
+      internalLinkOutsideProject: row.internalLinkOutsideProject,
       internalType: row.internalType,
       type: row.type
     })),
@@ -115,7 +117,8 @@ test('Test that persistDialogProjectMediaMassEdit keeps rows edited during save'
       externalLink: row.externalLink,
       externalType: row.externalType,
       id: row.id,
-      internalLink: row.internalLink,
+      internalLinkInProject: row.internalLinkInProject,
+      internalLinkOutsideProject: row.internalLinkOutsideProject,
       internalType: row.internalType,
       type: row.type
     })),
@@ -159,7 +162,8 @@ test('Test that a second project media save waits for the in-flight save', async
     externalLink: row.externalLink,
     externalType: row.externalType,
     id: row.id,
-    internalLink: row.internalLink,
+    internalLinkInProject: row.internalLinkInProject,
+    internalLinkOutsideProject: row.internalLinkOutsideProject,
     internalType: row.internalType,
     type: row.type
   }))

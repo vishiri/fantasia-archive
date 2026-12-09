@@ -1,11 +1,11 @@
 import type Database from 'better-sqlite3'
 
 import {
-  FA_PROJECT_MEDIA_SELECT_SQL_ALIASED_M,
   FA_PROJECT_TABLE_DOCUMENT_MEDIA,
   FA_PROJECT_TABLE_DOCUMENTS,
   FA_PROJECT_TABLE_MEDIA
 } from '../functions/faProjectDbSchemaDdl'
+import { FA_PROJECT_MEDIA_SELECT_SQL_ALIASED_M } from '../functions/faProjectMediaSelectSql'
 import { mapFaProjectMediaRow } from '../functions/faProjectContentRowMap'
 import { FaProjectContentNotFoundError } from './faProjectContentNotFoundError'
 import {

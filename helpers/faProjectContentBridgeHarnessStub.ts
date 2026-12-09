@@ -23,7 +23,8 @@ function stubMedia () {
     externalType,
     externalLink: '',
     externalEmbed: '',
-    internalLink: '',
+    internalLinkInProject: '',
+    internalLinkOutsideProject: '',
     internalEmbed: null,
     createdAtMs: 0,
     updatedAtMs: 0

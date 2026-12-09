@@ -14,7 +14,8 @@ export function mapFaProjectMediaMassEditRowToUpsertItem (
     externalLink,
     externalType,
     id,
-    internalLink,
+    internalLinkInProject,
+    internalLinkOutsideProject,
     internalType,
     type
   } = row
@@ -24,7 +25,8 @@ export function mapFaProjectMediaMassEditRowToUpsertItem (
     externalLink,
     externalType,
     id,
-    internalLink,
+    internalLinkInProject,
+    internalLinkOutsideProject,
     internalType,
     type
   }

@@ -13,7 +13,8 @@ const sampleItem: I_faProjectMedia = {
   externalType: 'linked',
   id: 'row-1',
   internalEmbed: null,
-  internalLink: '',
+  internalLinkInProject: '',
+  internalLinkOutsideProject: '',
   internalType: 'linked_outside',
   type: 'external',
   updatedAtMs: 0
