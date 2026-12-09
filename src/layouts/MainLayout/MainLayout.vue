@@ -36,7 +36,7 @@
       @update:model-value="onSidebarSplitterModelUpdate"
     >
       <template
-        v-if="!hideHierarchyTree"
+        v-if="!hierarchyTreePanelHidden"
         #before
       >
         <div
@@ -154,22 +154,26 @@ const {
 const { hideHierarchyTree } = useMainLayoutHideHierarchyTree()
 const projectOverviewInitialEmptyPromptActive = useProjectOverviewInitialEmptyPromptActive()
 
+const hierarchyTreePanelHidden = computed((): boolean => {
+  return hideHierarchyTree.value || projectOverviewInitialEmptyPromptActive.value
+})
+
 const sidebarSplitterLimits = computed((): [number, number] => {
-  if (hideHierarchyTree.value) {
+  if (hierarchyTreePanelHidden.value) {
     return [0, Infinity]
   }
   return [sidebarMinWidthPx, Infinity]
 })
 
 const sidebarSplitterModelValue = computed((): number => {
-  if (hideHierarchyTree.value) {
+  if (hierarchyTreePanelHidden.value) {
     return 0
   }
   return sidebarWidthModel.value
 })
 
 function onSidebarSplitterModelUpdate (widthPx: number): void {
-  if (hideHierarchyTree.value) {
+  if (hierarchyTreePanelHidden.value) {
     return
   }
   onSidebarSplitterWidthUpdate(widthPx)

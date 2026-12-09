@@ -51,9 +51,12 @@ export interface I_faCreateUseProjectAppControlBarDeps {
     computed: I_assembleProjectAppControlBarApiInput['computed']
   }) => I_assembleProjectAppControlBarApiInput
   computed: <T>(getter: () => T) => I_computedRef<T>
+  /** Visual-only hide while the open project has no documents yet. */
+  emptyProjectPromptActive?: () => boolean
   createProjectAppControlBarSettingsFlags: (input: {
     appSettingsDialogPreview: I_computedRef<Partial<I_faUserSettings> | null>
     computed: <T>(getter: () => T) => I_computedRef<T>
+    emptyProjectPromptActive?: () => boolean
     resolveHideHierarchyTree: (
       settings: I_faUserSettings | null,
       preview: Partial<I_faUserSettings> | null

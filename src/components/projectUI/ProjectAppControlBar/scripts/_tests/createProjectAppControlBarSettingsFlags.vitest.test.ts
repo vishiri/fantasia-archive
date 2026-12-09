@@ -44,3 +44,25 @@ test('Test that createProjectAppControlBarSettingsFlags maps disable and hide fl
   expect(flags.hideTabCloseButton.value).toBe(true)
   expect(flags.showTabBarScrollButtons.value).toBe(true)
 })
+
+test('Test that createProjectAppControlBarSettingsFlags hides the tree during the empty-project prompt without the setting', () => {
+  const settings = ref({
+    hideHierarchyTree: false
+  } as I_faUserSettings)
+  const appSettingsDialogPreview = ref<Partial<I_faUserSettings> | null>(null)
+  const emptyProjectPromptActive = ref(true)
+
+  const flags = createProjectAppControlBarSettingsFlags({
+    appSettingsDialogPreview: appSettingsDialogPreview as I_computedRef<Partial<I_faUserSettings> | null>,
+    computed: computed as <T>(getter: () => T) => I_computedRef<T>,
+    emptyProjectPromptActive: () => emptyProjectPromptActive.value,
+    resolveHideHierarchyTree: (nextSettings) => nextSettings?.hideHierarchyTree === true,
+    resolveHideTabCloseButton: () => false,
+    resolveShowTabBarScrollButtons: () => false,
+    settings: settings as I_computedRef<I_faUserSettings | null>
+  })
+
+  expect(flags.hideHierarchyTree.value).toBe(true)
+  emptyProjectPromptActive.value = false
+  expect(flags.hideHierarchyTree.value).toBe(false)
+})

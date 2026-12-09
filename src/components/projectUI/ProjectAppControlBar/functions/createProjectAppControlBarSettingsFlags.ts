@@ -17,6 +17,8 @@ type T_projectAppControlBarSettingsFlags = {
 export function createProjectAppControlBarSettingsFlags (input: {
   appSettingsDialogPreview: I_computedRef<Partial<I_faUserSettings> | null>
   computed: T_settingsFlagComputed
+  /** Visual-only hide while the project has no documents yet. Does not read the user setting. */
+  emptyProjectPromptActive?: () => boolean
   resolveHideHierarchyTree: (
     settings: I_faUserSettings | null,
     preview: Partial<I_faUserSettings> | null
@@ -57,7 +59,10 @@ export function createProjectAppControlBarSettingsFlags (input: {
   })
 
   const hideHierarchyTree = computed(() => {
-    return resolveHideHierarchyTree(settings.value, appSettingsDialogPreview.value)
+    if (resolveHideHierarchyTree(settings.value, appSettingsDialogPreview.value)) {
+      return true
+    }
+    return input.emptyProjectPromptActive?.() === true
   })
 
   const hideTabCloseButton = computed(() => {

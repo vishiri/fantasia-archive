@@ -14,7 +14,8 @@ const projectNameSchema = z
   .refine((s) => s.length > 0, 'project name is empty after trim')
 
 export const faProjectCreateInputSchema = z.object({
-  projectName: projectNameSchema
+  projectName: projectNameSchema,
+  wrapInProjectFolder: z.boolean().optional().default(false)
 }).strict()
 
 import type { I_faProjectCreateInputParsed } from 'app/types/I_faProjectCreateInputParsed'

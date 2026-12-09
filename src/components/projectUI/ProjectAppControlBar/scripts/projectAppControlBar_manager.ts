@@ -20,6 +20,8 @@ import {
 import { noteboardHasContent } from 'app/src/scripts/floatingWindows/functions/shouldAutoOpenFilledNoteboard'
 import { formatFaKeybindCommandLabelFromSnapshot } from 'app/src/scripts/keybinds/keybinds_manager'
 
+import { isProjectOverviewInitialEmptyPromptActive } from 'app/src/components/projectUI/ProjectOverview/scripts/projectOverviewInitialEmptyPromptChromeWiring'
+
 import { createUseProjectAppControlBar } from '../functions/createUseProjectAppControlBar'
 import { createProjectAppControlBarSettingsFlags } from '../functions/createProjectAppControlBarSettingsFlags'
 import { createUseProjectAppControlBarOpenedTabsSortable } from '../functions/createUseProjectAppControlBarOpenedTabsSortable'
@@ -97,6 +99,7 @@ export const useProjectAppControlBar = createUseProjectAppControlBar({
   buildProjectAppControlBarAssembleInput,
   computed,
   createProjectAppControlBarSettingsFlags,
+  emptyProjectPromptActive: isProjectOverviewInitialEmptyPromptActive,
   resolveHideHierarchyTree: resolveProjectAppControlBarHideHierarchyTree,
   resolveHideTabCloseButton: resolveProjectAppControlBarHideTabCloseButton,
   resolveShowTabBarScrollButtons: resolveProjectAppControlBarShowTabBarScrollButtons,

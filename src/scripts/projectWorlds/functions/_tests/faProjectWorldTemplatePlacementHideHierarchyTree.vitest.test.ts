@@ -1,10 +1,9 @@
-import { describe, expect, test, vi } from 'vitest'
+import { describe, expect, test } from 'vitest'
 
 import {
   hasAnyDialogProjectSettingsWorldTemplatePlacement,
   hasAnyFaProjectWorldTemplatePlacement,
-  resolveHideHierarchyTreeAfterEmptyWorldTemplateGate,
-  syncHideHierarchyTreeWhenNoWorldTemplatePlacements
+  resolveHideHierarchyTreeAfterEmptyWorldTemplateGate
 } from '../faProjectWorldTemplatePlacementHideHierarchyTree'
 
 describe('hasAnyFaProjectWorldTemplatePlacement', () => {
@@ -64,54 +63,5 @@ describe('resolveHideHierarchyTreeAfterEmptyWorldTemplateGate', () => {
         hasPlacementsAfterSave: true
       })
     ).toBe(false)
-  })
-})
-
-describe('syncHideHierarchyTreeWhenNoWorldTemplatePlacements', () => {
-  test('Test that syncHideHierarchyTreeWhenNoWorldTemplatePlacements patches hide when empty', async () => {
-    const patchHideHierarchyTree = vi.fn(async () => undefined)
-    const refreshLayout = vi.fn(async () => undefined)
-    await syncHideHierarchyTreeWhenNoWorldTemplatePlacements({
-      getHideHierarchyTree: () => false,
-      getWorlds: () => [{ placements: [] }],
-      patchHideHierarchyTree,
-      refreshLayout
-    })
-    expect(refreshLayout).toHaveBeenCalledTimes(1)
-    expect(patchHideHierarchyTree).toHaveBeenCalledWith(true)
-  })
-
-  test('Test that syncHideHierarchyTreeWhenNoWorldTemplatePlacements skips when placements exist', async () => {
-    const patchHideHierarchyTree = vi.fn(async () => undefined)
-    await syncHideHierarchyTreeWhenNoWorldTemplatePlacements({
-      getHideHierarchyTree: () => false,
-      getWorlds: () => [{ placements: [{ id: 'p1' }] }],
-      patchHideHierarchyTree,
-      refreshLayout: async () => undefined
-    })
-    expect(patchHideHierarchyTree).not.toHaveBeenCalled()
-  })
-
-  test('Test that syncHideHierarchyTreeWhenNoWorldTemplatePlacements skips when already hidden', async () => {
-    const patchHideHierarchyTree = vi.fn(async () => undefined)
-    await syncHideHierarchyTreeWhenNoWorldTemplatePlacements({
-      getHideHierarchyTree: () => true,
-      getWorlds: () => [{ placements: [] }],
-      patchHideHierarchyTree,
-      refreshLayout: async () => undefined
-    })
-    expect(patchHideHierarchyTree).not.toHaveBeenCalled()
-  })
-
-  test('Test that syncHideHierarchyTreeWhenNoWorldTemplatePlacements skips when the project changed during refresh', async () => {
-    const patchHideHierarchyTree = vi.fn(async () => undefined)
-    await syncHideHierarchyTreeWhenNoWorldTemplatePlacements({
-      getHideHierarchyTree: () => false,
-      getWorlds: () => [{ placements: [] }],
-      patchHideHierarchyTree,
-      projectStillCurrent: () => false,
-      refreshLayout: async () => undefined
-    })
-    expect(patchHideHierarchyTree).not.toHaveBeenCalled()
   })
 })

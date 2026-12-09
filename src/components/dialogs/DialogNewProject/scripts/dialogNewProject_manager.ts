@@ -1,3 +1,4 @@
+import { faProjectNameContainsReservedFolderCharacter } from 'app/src-electron/shared/faProjectFolderName'
 import { FA_PROJECT_NAME_MAX_LEN as faProjectNameMaxLen } from 'app/src-electron/shared/faProjectConstants'
 import { registerComponentDialogStackGuard } from 'app/src/scripts/appGlobalManagementUI/appGlobalManagementUI_manager'
 import { shouldAcceptFaEnterOutsideIme } from 'app/src/scripts/dom/dom_manager'
@@ -22,7 +23,17 @@ const resolveDialogComponentStoreOrNullBinding = createResolveDialogComponentSto
 const dialogNewProjectApi = createDialogNewProject({
   FA_PROJECT_NAME_MAX_LEN: faProjectNameMaxLen,
   computed,
-  isDialogNewProjectCreateDisabled,
+  isDialogNewProjectCreateDisabled: (
+    projectName: string,
+    wrapInProjectFolder: boolean
+  ) => {
+    return isDialogNewProjectCreateDisabled(
+      projectName,
+      wrapInProjectFolder,
+      faProjectNameContainsReservedFolderCharacter
+    )
+  },
+  projectNameContainsReservedFolderCharacter: faProjectNameContainsReservedFolderCharacter,
   isDialogNewProjectDirectInput,
   isDialogNewProjectStoreTarget,
   nextTick,

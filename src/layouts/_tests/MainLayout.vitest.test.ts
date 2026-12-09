@@ -15,6 +15,7 @@ import { S_FaUserSettings } from 'src/stores/S_FaUserSettings'
 
 import { FA_PROJECT_SIDEBAR_MIN_WIDTH_PX } from 'app/types/I_faProjectSidebarDomain'
 import { faAppHeaderChromeSpellcheckRefreshVisible } from 'app/src/components/globals/GlobalLanguageSelector/scripts/faAppHeaderChromeSpellcheckReserveWiring'
+import { setProjectOverviewInitialEmptyPromptActive } from 'app/src/components/projectUI/ProjectOverview/scripts/projectOverviewInitialEmptyPromptChromeWiring'
 
 import { mountMainLayoutForVitest } from './mainLayoutVitestMount'
 
@@ -90,6 +91,35 @@ test('Test that MainLayout hides workspace drawer when hideHierarchyTree is enab
   expect(w.find('[data-test-locator="mainLayout-sidebarSplitter"]').exists()).toBe(true)
   expect(w.find('[data-test-locator="mainLayout-drawer"]').exists()).toBe(false)
   expect(w.find('[data-test-locator="projectHierarchyTreeSearch"]').exists()).toBe(false)
+
+  w.unmount()
+  vi.unstubAllEnvs()
+})
+
+/**
+ * MainLayout
+ * A project with no documents hides the tree without turning on Hide Hierarchical Tree.
+ */
+test('Test that MainLayout hides the tree during the empty-project prompt without the setting', async () => {
+  setFantasiaStorybookCanvasFlag(false)
+  vi.stubEnv('MODE', 'spa')
+  S_FaUserSettings().$patch({
+    settings: {
+      ...FA_USER_SETTINGS_DEFAULTS,
+      hideHierarchyTree: false
+    }
+  })
+  setProjectOverviewInitialEmptyPromptActive(true)
+
+  const w = await mountMainLayoutForVitest('/home')
+  await flushPromises()
+
+  expect(w.find('[data-test-locator="mainLayout-sidebarSplitter"]').exists()).toBe(true)
+  expect(w.find('[data-test-locator="mainLayout-drawer"]').exists()).toBe(false)
+
+  setProjectOverviewInitialEmptyPromptActive(false)
+  await flushPromises()
+  expect(w.find('[data-test-locator="mainLayout-drawer"]').exists()).toBe(true)
 
   w.unmount()
   vi.unstubAllEnvs()
@@ -768,4 +798,5 @@ test('Test that MainLayout skips app styling refresh when faAppStyling bridge is
 
 afterEach(() => {
   setFantasiaStorybookCanvasFlag(false)
+  setProjectOverviewInitialEmptyPromptActive(false)
 })

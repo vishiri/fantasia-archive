@@ -18,6 +18,11 @@ export function useProjectOverviewInitialEmptyPromptActive (): DeepReadonly<Ref<
   return readonly(projectOverviewInitialEmptyPromptActive)
 }
 
+/** Boolean read for the app control bar. Visual hide only; does not touch user settings. */
+export function isProjectOverviewInitialEmptyPromptActive (): boolean {
+  return projectOverviewInitialEmptyPromptActive.value
+}
+
 /**
  * Keeps the shared empty-prompt chrome flag in sync with overview showEmptyCta.
  */

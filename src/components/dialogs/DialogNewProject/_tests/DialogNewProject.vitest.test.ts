@@ -83,10 +83,46 @@ const dialogNewProjectQBtnStub = defineComponent({
   template: '<button type="button" v-bind="$attrs" :disabled="disable" @click="$emit(\'click\')"><slot /></button>'
 })
 
+const dialogNewProjectQCheckboxStub = defineComponent({
+  name: 'QCheckbox',
+  inheritAttrs: true,
+  props: {
+    modelValue: {
+      type: Boolean,
+      default: false
+    }
+  },
+  emits: ['update:modelValue'],
+  template: `
+    <input
+      type="checkbox"
+      class="dialog-new-project-qcheckbox-mock"
+      :checked="modelValue"
+      v-bind="$attrs"
+      @change="$emit('update:modelValue', $event.target.checked)"
+    />
+  `
+})
+
+const dialogNewProjectHelpStub = defineComponent({
+  name: 'FaHelpTooltipIcon',
+  inheritAttrs: true,
+  template: '<span class="dialog-new-project-help-mock" v-bind="$attrs"><slot /></span>'
+})
+
+const dialogNewProjectQTooltipStub = defineComponent({
+  name: 'QTooltip',
+  inheritAttrs: true,
+  template: '<div class="dialog-new-project-qtooltip-mock" v-bind="$attrs"><slot /></div>'
+})
+
 const dialogNewProjectStubs = {
+  FaHelpTooltipIcon: dialogNewProjectHelpStub,
   QBtn: dialogNewProjectQBtnStub,
+  QCheckbox: dialogNewProjectQCheckboxStub,
   QDialog: dialogNewProjectQDialogStub,
-  QInput: dialogNewProjectQInputStub
+  QInput: dialogNewProjectQInputStub,
+  QTooltip: dialogNewProjectQTooltipStub
 }
 
 beforeEach(() => {
@@ -218,7 +254,10 @@ test('Test that DialogNewProject calls submit on create', async () => {
   await w.get('.dialog-new-project-qinput-mock').setValue('  Hi  ')
   await w.get('[data-test-locator="dialogNewProject-button-create"]').trigger('click')
   await flushPromises()
-  expect(runFaActionAwaitMock).toHaveBeenCalledWith('createNewProject', { projectName: 'Hi' })
+  expect(runFaActionAwaitMock).toHaveBeenCalledWith('createNewProject', {
+    projectName: 'Hi',
+    wrapInProjectFolder: true
+  })
   w.unmount()
 })
 
@@ -348,5 +387,46 @@ test('Test that DialogNewProject opens when directInput becomes NewProject after
   await nextTick()
 
   expect(w.findComponent({ name: 'QDialog' }).props('modelValue')).toBe(true)
+  w.unmount()
+})
+
+/**
+ * DialogNewProject
+ * Wrap starts checked. A Fantasia Archive 1.0 reserved character blocks create until the box is cleared.
+ */
+test('Test that DialogNewProject blocks reserved folder characters while wrap is checked', async () => {
+  runFaActionAwaitMock.mockReset()
+  const w = mount(DialogNewProject, {
+    global: {
+      components: { ...dialogNewProjectStubs },
+      mocks: {
+        $t: (k: string) => k
+      }
+    },
+    props: {
+      directInput: 'NewProject'
+    }
+  })
+  await flushPromises()
+  const wrap = w.get('[data-test-locator="dialogNewProject-checkbox-wrapFolder"]')
+  expect((wrap.element as HTMLInputElement).checked).toBe(true)
+  const help = w.get('[data-test-locator="dialogNewProject-wrapFolderHelp"]')
+  expect(help.attributes('data-test-tooltip-text')).toBe('dialogs.newProject.wrapInFolderHelp')
+  const tooltip = w.get('.dialog-new-project-qtooltip-mock')
+  expect(tooltip.attributes('anchor')).toBe('bottom middle')
+  expect(tooltip.attributes('self')).toBe('top middle')
+  await w.get('.dialog-new-project-qinput-mock').setValue('My-Realm')
+  await flushPromises()
+  const create = w.get('[data-test-locator="dialogNewProject-button-create"]')
+  expect((create.element as HTMLButtonElement).disabled).toBe(true)
+  await wrap.setValue(false)
+  await flushPromises()
+  expect((create.element as HTMLButtonElement).disabled).toBe(false)
+  await create.trigger('click')
+  await flushPromises()
+  expect(runFaActionAwaitMock).toHaveBeenCalledWith('createNewProject', {
+    projectName: 'My-Realm',
+    wrapInProjectFolder: false
+  })
   w.unmount()
 })

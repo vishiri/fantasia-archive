@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 
 import {
   attachProjectOverviewInitialEmptyPromptChrome,
+  isProjectOverviewInitialEmptyPromptActive,
   setProjectOverviewInitialEmptyPromptActive,
   useProjectOverviewInitialEmptyPromptActive
 } from '../projectOverviewInitialEmptyPromptChromeWiring'
@@ -13,7 +14,9 @@ describe('projectOverviewInitialEmptyPromptChromeWiring', () => {
     expect(useProjectOverviewInitialEmptyPromptActive().value).toBe(false)
     setProjectOverviewInitialEmptyPromptActive(true)
     expect(useProjectOverviewInitialEmptyPromptActive().value).toBe(true)
+    expect(isProjectOverviewInitialEmptyPromptActive()).toBe(true)
     setProjectOverviewInitialEmptyPromptActive(false)
+    expect(isProjectOverviewInitialEmptyPromptActive()).toBe(false)
   })
 
   test('Test that attachProjectOverviewInitialEmptyPromptChrome syncs showEmptyCta and clears on unmount', () => {

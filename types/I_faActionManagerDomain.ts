@@ -151,7 +151,10 @@ export interface I_faActionPayloadMap {
   openQuickSearchDocumentDialog: void
   openProjectMediaDialog: { initialPanel?: T_faProjectMediaPanel } | void
   loadExistingProject: I_faLoadExistingProjectPayload
-  createNewProject: { projectName: string }
+  createNewProject: {
+    projectName: string
+    wrapInProjectFolder?: boolean
+  }
   exportAppConfigPackage: {
     includeKeybinds: boolean
     includeAppNoteboard: boolean

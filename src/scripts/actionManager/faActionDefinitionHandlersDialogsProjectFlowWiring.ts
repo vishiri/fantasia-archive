@@ -1,32 +1,10 @@
 import type { I_faActionPayloadMap } from 'app/types/I_faActionManagerDomain'
 import type { I_createFaActionDefinitionHandlersDialogsDeps } from 'app/types/I_createFaActionDefinitionHandlersDialogsDeps'
 
-import { syncHideHierarchyTreeWhenNoWorldTemplatePlacements } from 'app/src/scripts/projectWorlds/functions/faProjectWorldTemplatePlacementHideHierarchyTree'
-
-async function maybeAutoHideHierarchyTreeWhenNoWorldTemplatePlacements (
+async function refreshHierarchyTreeLayout (
   deps: I_createFaActionDefinitionHandlersDialogsDeps
 ): Promise<void> {
-  const hierarchyTreeStore = deps.S_FaProjectHierarchyTree()
-  const userSettingsStore = deps.S_FaUserSettings()
-  const activeProject = deps.S_FaActiveProject()
-  const epochAtStart = activeProject.readProjectContentEpoch()
-  const projectStillCurrent = (): boolean => {
-    if (activeProject.isProjectReplacementInFlight()) {
-      return false
-    }
-    return activeProject.readProjectContentEpoch() === epochAtStart
-  }
-  await syncHideHierarchyTreeWhenNoWorldTemplatePlacements({
-    getHideHierarchyTree: () => userSettingsStore.settings?.hideHierarchyTree === true,
-    getWorlds: () => hierarchyTreeStore.worlds,
-    patchHideHierarchyTree: async (hideHierarchyTree) => {
-      await userSettingsStore.patchSettingsSilently({ hideHierarchyTree })
-    },
-    projectStillCurrent,
-    refreshLayout: async () => {
-      await hierarchyTreeStore.refreshLayout()
-    }
-  })
+  await deps.S_FaProjectHierarchyTree().refreshLayout()
 }
 
 function projectOpenFlowStillCurrent (
@@ -90,7 +68,11 @@ export function buildFaActionDefinitionHandlersDialogsProjectFlow (
   ): Promise<void> {
     await Promise.resolve()
       .then(async () => {
-        const outcome = await deps.S_FaActiveProject().createProjectFromUserInput(payload.projectName)
+        const wrapInProjectFolder = payload.wrapInProjectFolder === true
+        const outcome = await deps.S_FaActiveProject().createProjectFromUserInput(
+          payload.projectName,
+          wrapInProjectFolder
+        )
         if (outcome === 'canceled' || outcome === 'superseded') {
           throw new deps.FaActionUserCanceledError()
         }
@@ -102,7 +84,7 @@ export function buildFaActionDefinitionHandlersDialogsProjectFlow (
         }
         await deps.S_FaProjectSidebar().refreshProjectSidebar()
         await deps.S_FaProjectStyling().refreshProjectStyling()
-        await maybeAutoHideHierarchyTreeWhenNoWorldTemplatePlacements(deps)
+        await refreshHierarchyTreeLayout(deps)
       })
       .finally(async () => {
         await deps.S_FaRecentProjects().refreshRecentProjects()
@@ -131,7 +113,7 @@ export function buildFaActionDefinitionHandlersDialogsProjectFlow (
           }
           await deps.S_FaProjectSidebar().refreshProjectSidebar()
           await deps.S_FaProjectStyling().refreshProjectStyling()
-          await maybeAutoHideHierarchyTreeWhenNoWorldTemplatePlacements(deps)
+          await refreshHierarchyTreeLayout(deps)
         }
         if (outcome === 'reused' && payload.resumeActiveSession !== true) {
           deps.notifyFaProjectAlreadyActiveWarning()

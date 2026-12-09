@@ -99,6 +99,7 @@ function mountUseProjectAppControlBar (input: {
     hideTabCloseButton?: boolean
     showTabBarScrollButtons?: boolean
   } | null
+  emptyProjectPromptActive?: () => boolean
   disableAppControlBar: boolean
   disableAppControlBarContentButtons?: boolean
   disableAppControlBarFunctionButtons?: boolean
@@ -162,7 +163,13 @@ function mountUseProjectAppControlBar (input: {
   const projectNoteboardText = ref(input.projectNoteboardText ?? '')
   const hasActiveProject = ref(input.hasActiveProject === true)
 
+  const emptyProjectPromptActive = input.emptyProjectPromptActive
+  const promptDep = emptyProjectPromptActive === undefined
+    ? {}
+    : { emptyProjectPromptActive }
+
   return createUseProjectAppControlBar({
+    ...promptDep,
     assembleProjectAppControlBarApi,
     buildProjectAppControlBarAssembleInput,
     computed: computed as <T>(getter: () => T) => I_computedRef<T>,
@@ -313,6 +320,26 @@ test('Test that createUseProjectAppControlBar resolves hideHierarchyTree from se
     appSettingsDialogPreview: {
       hideHierarchyTree: true
     }
+  })
+
+  expect(api.hideHierarchyTree.value).toBe(true)
+})
+
+test('Test that createUseProjectAppControlBar keeps the tree when the empty prompt is off', () => {
+  const api = mountUseProjectAppControlBar({
+    disableAppControlBar: false,
+    hideHierarchyTree: false
+  })
+
+  expect(api.hideHierarchyTree.value).toBe(false)
+})
+
+test('Test that createUseProjectAppControlBar hides the tree when the empty prompt callback is active', () => {
+  const emptyProjectPromptActive = (): boolean => true
+  const api = mountUseProjectAppControlBar({
+    disableAppControlBar: false,
+    emptyProjectPromptActive,
+    hideHierarchyTree: false
   })
 
   expect(api.hideHierarchyTree.value).toBe(true)

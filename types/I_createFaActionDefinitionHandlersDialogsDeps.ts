@@ -10,7 +10,8 @@ export interface I_createFaActionDefinitionHandlersDialogsDeps {
   S_FaActiveProject: () => {
     activeProject: DeepReadonly<I_faActiveProject> | null
     createProjectFromUserInput: (
-      projectName: string
+      projectName: string,
+      wrapInProjectFolder?: boolean
     ) => Promise<'canceled' | 'created' | 'superseded'>
     hasActiveProject: boolean
     isProjectReplacementInFlight: () => boolean

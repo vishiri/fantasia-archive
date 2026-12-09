@@ -26,6 +26,8 @@
             counter
             dark
             data-test-locator="dialogNewProject-input-name"
+            :error="nameHasReservedFolderCharacters"
+            :error-message="$t('dialogs.newProject.invalidFolderCharacters')"
             filled
             :label="$t('dialogs.newProject.nameLabel')"
             lazy-rules
@@ -33,6 +35,29 @@
             outlined
             @keydown.enter="onNameInputEnter"
           />
+        </div>
+
+        <div class="dialogNewProject__wrapRow">
+          <q-checkbox
+            v-model="wrapInProjectFolder"
+            color="primary-bright"
+            dark
+            data-test-locator="dialogNewProject-checkbox-wrapFolder"
+            :label="$t('dialogs.newProject.wrapInFolderLabel')"
+          />
+          <FaHelpTooltipIcon
+            class="dialogNewProject__wrapHelp"
+            :aria-label="$t('dialogs.newProject.wrapInFolderHelp')"
+            data-test-locator="dialogNewProject-wrapFolderHelp"
+            :data-test-tooltip-text="$t('dialogs.newProject.wrapInFolderHelp')"
+          >
+            <q-tooltip
+              anchor="bottom middle"
+              self="top middle"
+            >
+              {{ $t('dialogs.newProject.wrapInFolderHelp') }}
+            </q-tooltip>
+          </FaHelpTooltipIcon>
         </div>
       </q-card-section>
 
@@ -64,6 +89,8 @@
 <script setup lang="ts">
 import type { T_dialogName } from 'app/types/T_appDialogsAndDocuments'
 
+import FaHelpTooltipIcon from 'app/src/components/elements/FaHelpTooltipIcon/FaHelpTooltipIcon.vue'
+
 import {
   FA_PROJECT_NAME_MAX_LEN,
   useDialogNewProject
@@ -81,11 +108,13 @@ const {
   createDisabled,
   dialogModel,
   documentName,
+  nameHasReservedFolderCharacters,
   nameInputRef,
   onClickCreate,
   onDialogShow,
   onNameInputEnter,
-  projectName
+  projectName,
+  wrapInProjectFolder
 } = useDialogNewProject(props)
 </script>
 
@@ -101,6 +130,18 @@ const {
   .dialogNewProject__nameInput {
     margin: 0 auto;
     max-width: $dialogNewProject-nameInput-maxWidth;
+  }
+
+  .dialogNewProject__wrapRow {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    max-width: $dialogNewProject-nameInput-maxWidth;
+  }
+
+  .dialogNewProject__wrapHelp {
+    margin-left: 8px;
   }
 }
 </style>

@@ -702,13 +702,13 @@ test('Test that openProjectMediaDialog no-ops without an active project', async 
 
 test('Test that createNewProject handler delegates to S_FaActiveProject when creation succeeds', async () => {
   await (definitionFor('createNewProject').handler({ projectName: 'Realm' }) as Promise<unknown>)
-  expect(createProjectFromUserInputMock).toHaveBeenCalledWith('Realm')
+  expect(createProjectFromUserInputMock).toHaveBeenCalledWith('Realm', false)
   expect(refreshRecentProjectsMock).toHaveBeenCalledOnce()
   expect(refreshProjectNoteboardMock).toHaveBeenCalledOnce()
   expect(refreshProjectSidebarMock).toHaveBeenCalledOnce()
   expect(refreshProjectStylingMock).toHaveBeenCalledOnce()
   expect(refreshHierarchyTreeLayoutMock).toHaveBeenCalledOnce()
-  expect(patchSettingsSilentlyMock).toHaveBeenCalledWith({ hideHierarchyTree: true })
+  expect(patchSettingsSilentlyMock).not.toHaveBeenCalled()
   expect(Notify.create).toHaveBeenCalledWith({
     message:
       'globalFunctionality.faProjectSession.notifyProjectCreated|Fixture Realm',
@@ -718,9 +718,9 @@ test('Test that createNewProject handler delegates to S_FaActiveProject when cre
 
 /**
  * createNewProject
- * Leaves hideHierarchyTree alone when the new project already has world template placements.
+ * Does not write Hide Hierarchical Tree. An empty project hides the tree visually only.
  */
-test('Test that createNewProject skips auto-hide when world template placements exist', async () => {
+test('Test that createNewProject does not write hideHierarchyTree when placements exist', async () => {
   hierarchyTreeWorldsFixture.worlds = [{ placements: [{ id: 'p1' }] }]
   await (definitionFor('createNewProject').handler({ projectName: 'Realm' }) as Promise<unknown>)
   expect(refreshHierarchyTreeLayoutMock).toHaveBeenCalledOnce()
@@ -779,7 +779,7 @@ test('Test that loadExistingProject handler delegates to openProjectFromUserDial
   expect(refreshProjectSidebarMock).toHaveBeenCalledOnce()
   expect(refreshProjectStylingMock).toHaveBeenCalledOnce()
   expect(refreshHierarchyTreeLayoutMock).toHaveBeenCalledOnce()
-  expect(patchSettingsSilentlyMock).toHaveBeenCalledWith({ hideHierarchyTree: true })
+  expect(patchSettingsSilentlyMock).not.toHaveBeenCalled()
   expect(Notify.create).toHaveBeenCalledWith({
     message:
       'globalFunctionality.faProjectSession.notifyProjectLoaded|Fixture Realm',
@@ -816,7 +816,7 @@ test('Test that loadExistingProject handler delegates to openProjectFromKnownPat
   expect(refreshProjectSidebarMock).toHaveBeenCalledOnce()
   expect(refreshProjectStylingMock).toHaveBeenCalledOnce()
   expect(refreshHierarchyTreeLayoutMock).toHaveBeenCalledOnce()
-  expect(patchSettingsSilentlyMock).toHaveBeenCalledWith({ hideHierarchyTree: true })
+  expect(patchSettingsSilentlyMock).not.toHaveBeenCalled()
 })
 
 test('Test that loadExistingProject handler throws when open succeeds but active project is missing', async () => {

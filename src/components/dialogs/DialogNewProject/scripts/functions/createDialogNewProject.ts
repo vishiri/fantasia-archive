@@ -5,7 +5,11 @@ import type { I_computedRef, I_ref } from 'app/types/I_vueCompositionShims'
 type T_createDialogNewProjectDeps = {
   FA_PROJECT_NAME_MAX_LEN: number
   computed: <T>(getter: () => T) => I_computedRef<T>
-  isDialogNewProjectCreateDisabled: (projectName: string) => boolean
+  isDialogNewProjectCreateDisabled: (
+    projectName: string,
+    wrapInProjectFolder: boolean
+  ) => boolean
+  projectNameContainsReservedFolderCharacter: (name: string) => boolean
   isDialogNewProjectDirectInput: (input: T_dialogName | undefined) => boolean
   isDialogNewProjectStoreTarget: (dialogToOpen: unknown) => boolean
   nextTick: () => Promise<void>
@@ -19,7 +23,7 @@ type T_createDialogNewProjectDeps = {
   }) => boolean
   runFaActionAwait: (
     id: 'createNewProject',
-    payload: { projectName: string }
+    payload: { projectName: string, wrapInProjectFolder: boolean }
   ) => Promise<boolean>
   watch: (
     source: I_ref<boolean> | (() => unknown),
@@ -32,6 +36,7 @@ let dialogNewProjectCreateInFlight = false
 async function runDialogNewProjectCreate (
   deps: T_createDialogNewProjectDeps,
   projectName: string,
+  wrapInProjectFolder: boolean,
   closeDialog: () => void,
   readLiveProjectName: (() => string) | undefined
 ): Promise<void> {
@@ -40,7 +45,10 @@ async function runDialogNewProjectCreate (
   }
   dialogNewProjectCreateInFlight = true
   try {
-    const ok = await deps.runFaActionAwait('createNewProject', { projectName })
+    const ok = await deps.runFaActionAwait('createNewProject', {
+      projectName,
+      wrapInProjectFolder
+    })
     if (!ok) {
       return
     }
@@ -85,13 +93,16 @@ function useDialogNewProject (
     dialogModel: I_ref<boolean>
     documentName: I_ref<string>
     nameInputRef: I_ref<{ focus: () => void } | null>
+    nameHasReservedFolderCharacters: I_computedRef<boolean>
     onClickCreate: () => Promise<void>
     onDialogShow: () => void
     onNameInputEnter: (event: { isComposing: boolean; keyCode: number }) => void
     projectName: I_ref<string>
+    wrapInProjectFolder: I_ref<boolean>
   } {
   const dialogModel = deps.ref(false)
   const projectName = deps.ref('')
+  const wrapInProjectFolder = deps.ref(true)
   const nameInputRef = deps.ref<{ focus: () => void } | null>(null)
   deps.registerComponentDialogStackGuard(dialogModel)
   const documentName = deps.ref('')
@@ -103,11 +114,22 @@ function useDialogNewProject (
   deps.watch(dialogModel, (isOpen) => {
     if (isOpen) {
       projectName.value = ''
+      wrapInProjectFolder.value = true
     }
   })
 
   const createDisabled = deps.computed(() => {
-    return deps.isDialogNewProjectCreateDisabled(projectName.value)
+    return deps.isDialogNewProjectCreateDisabled(
+      projectName.value,
+      wrapInProjectFolder.value
+    )
+  })
+
+  const nameHasReservedFolderCharacters = deps.computed(() => {
+    if (!wrapInProjectFolder.value) {
+      return false
+    }
+    return deps.projectNameContainsReservedFolderCharacter(projectName.value.trim())
   })
 
   const openDialog = (input: T_dialogName): void => {
@@ -125,6 +147,7 @@ function useDialogNewProject (
     await runDialogNewProjectCreate(
       deps,
       projectName.value.trim(),
+      wrapInProjectFolder.value,
       closeDialog,
       () => projectName.value
     )
@@ -163,11 +186,13 @@ function useDialogNewProject (
     createDisabled,
     dialogModel,
     documentName,
+    nameHasReservedFolderCharacters,
     nameInputRef,
     onClickCreate,
     onDialogShow,
     onNameInputEnter,
-    projectName
+    projectName,
+    wrapInProjectFolder
   }
 }
 
@@ -176,7 +201,8 @@ export function createDialogNewProject (deps: T_createDialogNewProjectDeps): {
   runDialogNewProjectCreate: (
     projectName: string,
     closeDialog: () => void,
-    readLiveProjectName?: () => string
+    readLiveProjectName?: () => string,
+    wrapInProjectFolder?: boolean
   ) => Promise<void>
   useDialogNewProject: (props: { directInput?: T_dialogName | undefined }) => ReturnType<typeof useDialogNewProject>
 } {
@@ -184,9 +210,16 @@ export function createDialogNewProject (deps: T_createDialogNewProjectDeps): {
   const runDialogNewProjectCreateBound = (
     projectName: string,
     closeDialog: () => void,
-    readLiveProjectName?: () => string
+    readLiveProjectName?: () => string,
+    wrapInProjectFolder = true
   ): Promise<void> => {
-    return runDialogNewProjectCreate(deps, projectName, closeDialog, readLiveProjectName)
+    return runDialogNewProjectCreate(
+      deps,
+      projectName,
+      wrapInProjectFolder,
+      closeDialog,
+      readLiveProjectName
+    )
   }
   const useDialogNewProjectBound = (
     props: { directInput?: T_dialogName | undefined }

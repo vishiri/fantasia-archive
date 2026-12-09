@@ -27,6 +27,7 @@ export function createUseProjectAppControlBar (
     } = deps.createProjectAppControlBarSettingsFlags({
       appSettingsDialogPreview: appSettingsDialogPreview!,
       computed: deps.computed,
+      emptyProjectPromptActive: deps.emptyProjectPromptActive ?? ((): boolean => false),
       resolveHideHierarchyTree: deps.resolveHideHierarchyTree,
       resolveHideTabCloseButton: deps.resolveHideTabCloseButton,
       resolveShowTabBarScrollButtons: deps.resolveShowTabBarScrollButtons,

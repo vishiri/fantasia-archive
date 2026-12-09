@@ -43,9 +43,11 @@ export type T_faProjectCreateOutcome = 'created' | 'canceled' | 'error'
 
 export type T_faProjectOpenOutcome = 'opened' | 'canceled' | 'error'
 
-/** Payload accepted by preload when creating a new project file (display name only). */
+/** Payload accepted by preload when creating a new project file. */
 export interface I_faProjectCreateInput {
   projectName: string
+  /** When true, the file is created inside a folder named after the project. */
+  wrapInProjectFolder?: boolean
 }
 
 /** Optional absolute path for open; omit or empty object uses the native file picker. */

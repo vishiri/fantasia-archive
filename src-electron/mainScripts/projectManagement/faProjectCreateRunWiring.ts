@@ -19,20 +19,23 @@ import {
   restoreFaProjectCreateBackupFile,
   unlinkFaProjectFileIfExists
 } from './faProjectActiveDatabaseWiring'
+import { faProjectCreateMapParseFailure } from './faProjectCreateIpcParseFailureWiring'
+import {
+  resolveFaProjectCreateFilePath,
+  suggestedFaProjectCreateBasename
+} from './faProjectCreateWrapWiring'
 import { applyFaProjectMigrations } from './faProjectDbMigrateWiring'
 import {
   assertFaProjectDatabaseQuickCheck,
   readFaProjectStoredProjectUuid
 } from './faProjectDbMigrateMetaWiring'
 import { getFaProjectSaveDefaultPath } from './faProjectFileDialogDefaultPathsWiring'
+import { recordRecentProjectEntry } from './faRecentProjectListRuntimeWiring'
 import { takeNextE2eProjectCreatePath } from './projectManagementSharedE2ePathWiring'
 import {
   ensureFaProjectExtension,
-  faProjectSlugFromDisplayName,
   pathLooksLikeFaProjectFile
 } from './projectManagementSharedPathWiring'
-import { faProjectCreateMapParseFailure } from './faProjectCreateIpcParseFailureWiring'
-import { recordRecentProjectEntry } from './faRecentProjectListRuntimeWiring'
 
 function buildSaveDialogOptions (defaultPath: string): SaveDialogOptions {
   const filters: SaveDialogOptions['filters'] = [
@@ -51,7 +54,8 @@ function buildSaveDialogOptions (defaultPath: string): SaveDialogOptions {
 
 async function resolveCreateTargetPath (
   event: IpcMainInvokeEvent,
-  displayName: string
+  displayName: string,
+  wrapInProjectFolder: boolean
 ): Promise<string | null | { errorMessage: string, errorName: string }> {
   const e2ePath = takeNextE2eProjectCreatePath()
   if (e2ePath != null) {
@@ -64,8 +68,7 @@ async function resolveCreateTargetPath (
     return e2ePath
   }
 
-  const slug = faProjectSlugFromDisplayName(displayName)
-  const suggestedBasename = ensureFaProjectExtension(slug)
+  const suggestedBasename = suggestedFaProjectCreateBasename(displayName, wrapInProjectFolder)
   const defaultFullPath = getFaProjectSaveDefaultPath(suggestedBasename)
   const win = windowFromIpcEvent(event) ?? appWindow
   const opts = buildSaveDialogOptions(defaultFullPath)
@@ -150,23 +153,16 @@ export async function runFaProjectCreateFromIpc (
   }
 
   const parsed = parsedResult.value
-
-  const target = await resolveCreateTargetPath(event, parsed.projectName)
-  if (target === null) {
-    return { outcome: 'canceled' }
+  const resolvedPath = await resolveFaProjectCreateFilePath({
+    displayName: parsed.projectName,
+    event,
+    resolveTargetPath: resolveCreateTargetPath,
+    wrapInProjectFolder: parsed.wrapInProjectFolder
+  })
+  if (typeof resolvedPath !== 'string') {
+    return resolvedPath
   }
-  if (typeof target === 'object' && 'errorMessage' in target) {
-    const errorMessage = target.errorMessage
-    const errorName = target.errorName
-    const outcome = 'error' as const
-    return {
-      errorMessage,
-      errorName,
-      outcome
-    }
-  }
-
-  const filePath = target
+  const filePath = resolvedPath
   const stagingPath = faProjectCreateStagingFilePath(filePath)
   unlinkFaProjectFileIfExists(stagingPath)
 

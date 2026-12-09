@@ -17,7 +17,10 @@ test('Test that runDialogNewProjectCreate asks createNewProject and closes on su
   runFaActionAwaitMock.mockResolvedValueOnce(true)
   const closeDialog = vi.fn()
   await runDialogNewProjectCreate('Alpha', closeDialog)
-  expect(runFaActionAwaitMock).toHaveBeenCalledWith('createNewProject', { projectName: 'Alpha' })
+  expect(runFaActionAwaitMock).toHaveBeenCalledWith('createNewProject', {
+    projectName: 'Alpha',
+    wrapInProjectFolder: true
+  })
   expect(closeDialog).toHaveBeenCalledTimes(1)
 })
 
@@ -34,7 +37,10 @@ test('Test that runDialogNewProjectCreate stays open when the name changes durin
   })
   const closeDialog = vi.fn()
   await runDialogNewProjectCreate('Alpha', closeDialog, () => liveName)
-  expect(runFaActionAwaitMock).toHaveBeenCalledWith('createNewProject', { projectName: 'Alpha' })
+  expect(runFaActionAwaitMock).toHaveBeenCalledWith('createNewProject', {
+    projectName: 'Alpha',
+    wrapInProjectFolder: true
+  })
   expect(closeDialog).not.toHaveBeenCalled()
 })
 

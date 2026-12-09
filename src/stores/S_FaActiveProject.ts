@@ -25,7 +25,7 @@ import {
  * Startup default is no project; call sites set or clear when open/close flows exist.
  */
 type T_faProjectReplacementRequest =
-  | { kind: 'create', projectName: string }
+  | { kind: 'create', projectName: string, wrapInProjectFolder: boolean }
   | { kind: 'openDialog' }
   | { kind: 'openKnownPath', filePath: string }
 
@@ -139,9 +139,15 @@ export const S_FaActiveProject = defineStore('S_FaActiveProject', () => {
 
   async function runCreateProjectReplacement (
     api: NonNullable<Window['faContentBridgeAPIs']>['projectManagement'],
-    projectName: string
+    request: { projectName: string, wrapInProjectFolder: boolean }
   ): Promise<T_faProjectReplacementOutcome> {
-    const result = await api.createProject({ projectName })
+    const createInput = request.wrapInProjectFolder
+      ? {
+          projectName: request.projectName,
+          wrapInProjectFolder: true as const
+        }
+      : { projectName: request.projectName }
+    const result = await api.createProject(createInput)
     if (latestReplacementWaiter !== null) {
       return 'superseded'
     }
@@ -189,7 +195,7 @@ export const S_FaActiveProject = defineStore('S_FaActiveProject', () => {
       latestReplacementWaiter = null
       try {
         const outcome = current.request.kind === 'create'
-          ? await runCreateProjectReplacement(api, current.request.projectName)
+          ? await runCreateProjectReplacement(api, current.request)
           : await runOpenProjectReplacement(api, current.request)
         if (latestReplacementWaiter !== null) {
           current.resolve('superseded')
@@ -203,12 +209,14 @@ export const S_FaActiveProject = defineStore('S_FaActiveProject', () => {
   }
 
   async function createProjectFromUserInput (
-    projectName: string
+    projectName: string,
+    wrapInProjectFolder = false
   ): Promise<'created' | 'canceled' | 'superseded'> {
     requireProjectManagementApi()
     const outcome = await enqueueProjectReplacement({
       kind: 'create',
-      projectName
+      projectName,
+      wrapInProjectFolder
     })
     const createOutcome = coerceFaActiveProjectCreateUserOutcome(outcome)
     return createOutcome

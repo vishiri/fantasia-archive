@@ -113,6 +113,13 @@ vi.mock('../projectManagementSharedE2ePathWiring', () => {
 })
 
 const recordRecentForCreateMock = vi.hoisted(() => vi.fn())
+const mkdirParentMock = vi.hoisted(() => vi.fn())
+
+vi.mock('../faProjectCreateParentDirectoryWiring', () => {
+  return {
+    ensureFaProjectCreateParentDirectory: mkdirParentMock
+  }
+})
 
 vi.mock('../faRecentProjectListRuntimeWiring', () => {
   return {
@@ -145,6 +152,7 @@ beforeEach(() => {
   takeE2ePathMock.mockReset()
   takeE2ePathMock.mockReturnValue(null)
   recordRecentForCreateMock.mockReset()
+  mkdirParentMock.mockReset()
   readProjectUuidMock.mockReset()
   readProjectUuidMock.mockReturnValue('22222222-2222-4222-8222-222222222222')
   showSaveDialogMock.mockResolvedValue({
@@ -256,6 +264,41 @@ test('runFaProjectCreateFromIpc uses E2E override path when set', async () => {
   const r = await runFaProjectCreateFromIpc({} as never, { projectName: 'E2E' })
   expect(showSaveDialogMock).not.toHaveBeenCalled()
   expect(r.outcome).toBe('created')
+})
+
+test('runFaProjectCreateFromIpc wraps the chosen file in a folder of the project name', async () => {
+  showSaveDialogMock.mockResolvedValueOnce({
+    canceled: false,
+    filePath: 'D:\\dl\\proj.faproject'
+  })
+  const r = await runFaProjectCreateFromIpc({} as never, {
+    projectName: 'Realm',
+    wrapInProjectFolder: true
+  })
+  expect(r.outcome).toBe('created')
+  expect(r.project?.filePath).toBe('D:\\dl\\Realm\\Realm.faproject')
+  expect(mkdirParentMock).toHaveBeenCalledWith('D:\\dl\\Realm\\Realm.faproject')
+  expect(promoteMock).toHaveBeenCalledWith(
+    'D:\\dl\\Realm\\Realm.faproject.creating',
+    'D:\\dl\\Realm\\Realm.faproject'
+  )
+  expect(showSaveDialogMock).toHaveBeenCalledWith(
+    browserWindowStub,
+    expect.objectContaining({
+      defaultPath: 'D:\\dl\\Realm\\Realm.faproject'
+    })
+  )
+})
+
+test('runFaProjectCreateFromIpc rejects a wrapped name that cannot be a folder', async () => {
+  const r = await runFaProjectCreateFromIpc({} as never, {
+    projectName: 'My-Realm',
+    wrapInProjectFolder: true
+  })
+  expect(r.outcome).toBe('error')
+  expect(r.errorName).toBe('FileError')
+  expect(showSaveDialogMock).not.toHaveBeenCalled()
+  expect(mkdirParentMock).not.toHaveBeenCalled()
 })
 
 test('runFaProjectCreateFromIpc returns error when payload is not a plain object', async () => {
