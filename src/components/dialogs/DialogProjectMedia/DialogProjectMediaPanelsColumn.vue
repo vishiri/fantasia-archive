@@ -1,5 +1,13 @@
 <template>
   <div class="dialogProjectMedia__tabPanelsHost q-pa-none">
+    <input
+      ref="localFileInputRef"
+      class="dialogProjectMedia__localFileInput"
+      data-test-locator="dialogProjectMedia-localFileInput"
+      multiple
+      type="file"
+      @change="onLocalFileInputChange"
+    >
     <q-tab-panels
       :model-value="props.selectedPanel"
       animated
@@ -30,54 +38,24 @@
           :label="$t('dialogs.projectMedia.titleAdd')"
           test-locator="dialogProjectMedia-title-mediaAdd"
         />
-        <!-- Media addition drop zone -->
-        <div
-          class="dialogProjectMedia__addDropZone"
-          data-test-locator="dialogProjectMedia-addDropZone"
-        >
-          <div
-            class="row no-wrap dialogProjectMedia__addChoiceRow"
-            data-test-locator="dialogProjectMedia-addChoiceRow"
-          >
-            <div class="dialogProjectMedia__addChoiceCol">
-              <q-btn
-                flat
-                class="dialogProjectMedia__addChoiceBtn"
-                color="primary-bright"
-                data-test-locator="dialogProjectMedia-addOfflineMediaButton"
-                :label="$t('dialogs.projectMedia.addOfflineMediaButton')"
-              />
-            </div>
-            <q-separator
-              class="fa-separator-grey-lighter"
-              inset
-              vertical
-              data-test-locator="dialogProjectMedia-addChoiceDivider"
-            />
-            <div class="dialogProjectMedia__addChoiceCol">
-              <q-btn
-                flat
-                class="dialogProjectMedia__addChoiceBtn"
-                color="primary-bright"
-                data-test-locator="dialogProjectMedia-addOnlineMediaButton"
-                :label="$t('dialogs.projectMedia.addOnlineMediaButton')"
-                @click="emit('addOnlineMedia')"
-              />
-            </div>
-          </div>
-          <p
-            class="dialogProjectMedia__addDropZoneHint dialogProjectMedia__addDropZoneHint--or fa-text-muted text-center"
-            data-test-locator="dialogProjectMedia-addDropZoneHintOr"
-          >
-            {{ $t('dialogs.projectMedia.addMediaDropZoneOr') }}
-          </p>
-          <p
-            class="dialogProjectMedia__addDropZoneHint dialogProjectMedia__addDropZoneHint--drag fa-text-muted text-center"
-            data-test-locator="dialogProjectMedia-addDropZoneHintDrag"
-          >
-            {{ $t('dialogs.projectMedia.addMediaDropZoneDrag') }}
-          </p>
-        </div>
+        <DialogProjectMediaAddDropZone
+          @accept-local-sources="emit('acceptLocalSources', $event)"
+          @add-online-media="emit('addOnlineMedia')"
+          @pick-local-files="openLocalFilePicker"
+        />
+      </q-tab-panel>
+      <q-tab-panel
+        :name="addLocalPanelKey"
+        class="dialogProjectMedia__tabPanel q-pa-none"
+      >
+        <DialogProjectMediaSlideTitle
+          :label="$t('dialogs.projectMedia.titleAddLocal')"
+          test-locator="dialogProjectMedia-title-mediaAddLocal"
+        />
+        <DialogProjectMediaLocalIntakePanel
+          v-model:rows="localIntakeRows"
+          @add-more="openLocalFilePicker"
+        />
       </q-tab-panel>
       <q-tab-panel
         :name="addOnlineUrlsPanelKey"
@@ -144,16 +122,24 @@
 <script setup lang="ts">
 import type {
   I_faProjectMedia,
+  I_faProjectMediaLocalIntakeRow,
+  I_faProjectMediaLocalIntakeSource,
   I_faProjectMediaMassEditRow,
   T_faProjectMediaPanel
 } from 'app/types/I_faProjectMediaDomain'
 
 import { nextTick, ref, watch } from 'vue'
 
+import DialogProjectMediaAddDropZone from './DialogProjectMediaAddDropZone.vue'
 import DialogProjectMediaListPanel from './DialogProjectMediaListPanel.vue'
+import DialogProjectMediaLocalIntakePanel from './DialogProjectMediaLocalIntakePanel.vue'
 import DialogProjectMediaMassEditList from './DialogProjectMediaMassEditList.vue'
 import DialogProjectMediaSingleEditPanel from './DialogProjectMediaSingleEditPanel.vue'
 import DialogProjectMediaSlideTitle from './DialogProjectMediaSlideTitle.vue'
+import {
+  createObjectUrlForLocalMediaFile,
+  readFaProjectMediaLocalFileSources
+} from './scripts/dialogProjectMedia_manager'
 
 defineOptions({
   name: 'DialogProjectMediaPanelsColumn'
@@ -169,6 +155,7 @@ const props = withDefaults(defineProps<{
 })
 
 const emit = defineEmits<{
+  acceptLocalSources: [sources: I_faProjectMediaLocalIntakeSource[]]
   addNew: []
   addOnlineMedia: []
   selectListItem: [item: I_faProjectMedia]
@@ -184,14 +171,41 @@ const massEditRows = defineModel<I_faProjectMediaMassEditRow[]>('massEditRows', 
 const singleEditRow = defineModel<I_faProjectMediaMassEditRow | null>('singleEditRow', {
   default: null
 })
+const localIntakeRows = defineModel<I_faProjectMediaLocalIntakeRow[]>('localIntakeRows', {
+  default: () => []
+})
 
 const listPanelKey: T_faProjectMediaPanel = 'mediaList'
 const addPanelKey: T_faProjectMediaPanel = 'mediaAdd'
+const addLocalPanelKey: T_faProjectMediaPanel = 'mediaAddLocal'
 const addOnlineUrlsPanelKey: T_faProjectMediaPanel = 'mediaAddOnlineUrls'
 const singleEditPanelKey: T_faProjectMediaPanel = 'mediaSingleEdit'
 const massEditPanelKey: T_faProjectMediaPanel = 'mediaMassEdit'
 
 const onlineUrlsInputRef = ref<{ focus: () => void } | null>(null)
+const localFileInputRef = ref<HTMLInputElement | null>(null)
+
+function emitLocalFileSources (files: FileList | null): void {
+  const sources = readFaProjectMediaLocalFileSources(files, createObjectUrlForLocalMediaFile)
+  if (sources.length === 0) {
+    return
+  }
+  emit('acceptLocalSources', sources)
+}
+
+function onLocalFileInputChange (event: Event): void {
+  const target = event.target as HTMLInputElement
+  emitLocalFileSources(target.files)
+  target.value = ''
+}
+
+function openLocalFilePicker (): void {
+  const input = localFileInputRef.value
+  if (input === null) {
+    return
+  }
+  input.click()
+}
 
 function focusOnlineUrlsInput (): void {
   onlineUrlsInputRef.value?.focus()

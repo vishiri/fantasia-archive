@@ -13,18 +13,39 @@ export type T_faProjectMediaInternalType =
 
 export type T_faProjectMediaExternalType = '' | 'embed' | 'linked'
 
+export type T_faProjectMediaLocalIntakeInternalType =
+  | 'embedded'
+  | 'linked_in_project'
+  | 'linked_outside'
+
 export type T_faProjectMediaPanel =
   | 'mediaList'
   | 'mediaAdd'
+  | 'mediaAddLocal'
   | 'mediaAddOnlineUrls'
   | 'mediaSingleEdit'
   | 'mediaMassEdit'
+
+/** One OS file chosen for the local media processing list. */
+export interface I_faProjectMediaLocalIntakeSource {
+  name: string
+  objectUrl: string
+}
+
+/** Session row on the local media processing list. Not saved yet. */
+export interface I_faProjectMediaLocalIntakeRow {
+  displayName: string
+  fileName: string
+  id: string
+  internalType: T_faProjectMediaLocalIntakeInternalType
+  objectUrl: string
+}
 
 /** Mass-edit thumbnail kind from URL extension or External Type Embed. */
 export type T_faProjectMediaPreviewKind = 'audio' | 'embed' | 'image' | 'video'
 
 /** Preview well size: mass-edit square, list square, or single-edit player. */
-export type T_faProjectMediaPreviewThumbSize = 'list' | 'massEdit' | 'singleEdit'
+export type T_faProjectMediaPreviewThumbSize = 'list' | 'localIntake' | 'massEdit' | 'singleEdit'
 
 export interface I_faProjectMedia extends I_faProjectContentNamedEntity {
   type: T_faProjectMediaType

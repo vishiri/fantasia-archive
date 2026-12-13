@@ -30,6 +30,7 @@
         <div
           v-for="(helpKey, helpIndex) in helpKeys"
           :key="helpKey"
+          class="dialogProjectMediaMassEditTypeField__helpText"
           :class="{
             'dialogProjectMediaMassEditTypeField__helpLine': helpIndex > 0
           }"

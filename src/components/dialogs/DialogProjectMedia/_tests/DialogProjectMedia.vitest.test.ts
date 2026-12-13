@@ -890,3 +890,54 @@ test('Test that DialogProjectMedia single-edit tab emits close and save', async 
   await flushPromises()
   closeTab.unmount()
 })
+
+/**
+ * DialogProjectMedia
+ * Picked local files open the processing list. Process Media does not save.
+ */
+test('Test that DialogProjectMedia lists picked local files without processing them', async () => {
+  const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined)
+  const w = mount(DialogProjectMedia, {
+    global: projectMediaDialogGlobal,
+    props: { directInput: 'ProjectMedia' }
+  })
+  await flushPromises()
+  const column = w.getComponent(DialogProjectMediaPanelsColumn)
+  await column.vm.$emit('acceptLocalSources', [])
+  expect(column.props('selectedPanel')).toBe('mediaList')
+  await column.vm.$emit('acceptLocalSources', [
+    {
+      name: 'shot.png',
+      objectUrl: 'blob:shot'
+    }
+  ])
+  await column.vm.$emit('acceptLocalSources', [
+    {
+      name: 'extra.docx',
+      objectUrl: 'blob:extra'
+    }
+  ])
+  const names = w.findAll('[data-test-locator^="dialogProjectMedia-localIntake-name-"] input')
+  expect((names[0]?.element as HTMLInputElement).value).toBe('extra')
+  expect((names[1]?.element as HTMLInputElement).value).toBe('shot')
+  const fileTypes = w.findAll('[data-test-locator^="dialogProjectMedia-localIntake-fileType-"] input')
+  expect((fileTypes[0]?.element as HTMLInputElement).value).toBe('.docx')
+  expect((fileTypes[1]?.element as HTMLInputElement).value).toBe('.png')
+  expect(column.props('selectedPanel')).toBe('mediaAddLocal')
+  expect(w.get('[data-test-locator="dialogProjectMedia-title-mediaAddLocal"]').text())
+    .toBe('dialogs.projectMedia.titleAddLocal')
+  const process = w.get('[data-test-locator="dialogProjectMedia-button-processLocalMedia"]')
+  expect((process.element as HTMLButtonElement).disabled).toBe(false)
+  expect(w.find('.project-media-qdialog-stub').attributes('data-persistent')).toBe('true')
+  await process.trigger('click')
+  expect(runFaActionAwaitMock).not.toHaveBeenCalled()
+  const name = w.get('[data-test-locator^="dialogProjectMedia-localIntake-name-"] input')
+  await name.setValue('Gate.png')
+  expect((name.element as HTMLInputElement).value).toBe('Gate.png')
+  await w.getComponent({ name: 'QDialog' }).vm.$emit('update:modelValue', false)
+  await flushPromises()
+  expect(revoke).toHaveBeenCalledWith('blob:shot')
+  expect(w.find('.project-media-qdialog-inner').exists()).toBe(false)
+  expect(w.find('.project-media-qdialog-stub').attributes('data-persistent')).toBe('false')
+  w.unmount()
+})

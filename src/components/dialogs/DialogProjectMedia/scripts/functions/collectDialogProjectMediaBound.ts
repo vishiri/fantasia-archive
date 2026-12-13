@@ -9,6 +9,7 @@ import type {
 export function collectDialogProjectMediaBound (
   input: I_collectDialogProjectMediaBoundInput
 ): I_dialogProjectMediaBound {
+  const acceptLocalMediaFiles = input.acceptLocalMediaFiles
   const closeSingleEditDialog = input.singleEdit.closeSingleEditDialog
   const closeSingleEditSlide = input.singleEdit.closeSingleEditSlide
   const discardSingleEditSlide = input.singleEdit.discardSingleEditSlide
@@ -16,9 +17,12 @@ export function collectDialogProjectMediaBound (
   const dialogTitleI18nKey = input.dialogTitleI18nKey
   const documentName = input.documentName
   const isAddOnlineUrlsPanel = input.isAddOnlineUrlsPanel
+  const isLocalIntakePanel = input.isLocalIntakePanel
   const isMassEditPanel = input.isMassEditPanel
   const isOnlineUrlsSubmitDisabled = input.isOnlineUrlsSubmitDisabled
   const isPersistent = input.isPersistent
+  const isProcessLocalMediaDisabled = input.isProcessLocalMediaDisabled
+  const localIntakeRows = input.localIntakeRows
   const isSingleEditSaveDisabled = input.singleEdit.isSingleEditSaveDisabled
   const isSingleEditSlideOpen = input.singleEdit.isSingleEditSlideOpen
   const isSlideNextDisabled = input.singleEdit.isSlideNextDisabled
@@ -41,6 +45,7 @@ export function collectDialogProjectMediaBound (
   const singleEditDraft = input.singleEdit.singleEditDraft
   const submitOnlineUrls = input.submitOnlineUrls
   return {
+    acceptLocalMediaFiles,
     closeSingleEditDialog,
     closeSingleEditSlide,
     discardSingleEditSlide,
@@ -48,9 +53,12 @@ export function collectDialogProjectMediaBound (
     dialogTitleI18nKey,
     documentName,
     isAddOnlineUrlsPanel,
+    isLocalIntakePanel,
     isMassEditPanel,
     isOnlineUrlsSubmitDisabled,
     isPersistent,
+    isProcessLocalMediaDisabled,
+    localIntakeRows,
     isSingleEditSaveDisabled,
     isSingleEditSlideOpen,
     isSlideNextDisabled,

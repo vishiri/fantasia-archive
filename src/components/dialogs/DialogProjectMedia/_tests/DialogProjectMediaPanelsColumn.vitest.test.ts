@@ -465,3 +465,81 @@ test('Test that DialogProjectMediaPanelsColumn single-edit footer emits close an
   expect(w.emitted('update:singleEditRow')?.[0]).toEqual([singleRow])
   w.unmount()
 })
+
+/**
+ * DialogProjectMediaPanelsColumn
+ * Add Local Media, drag-drop, and Add More share one OS file picker.
+ */
+test('Test that DialogProjectMediaPanelsColumn sends picked local files upward', async () => {
+  const click = vi.spyOn(HTMLInputElement.prototype, 'click').mockImplementation(() => undefined)
+  const w = mount(DialogProjectMediaPanelsColumn, {
+    global: panelsColumnGlobal,
+    props: {
+      searchQuery: emptySearchQuery,
+      selectedPanel: FA_DIALOG_PROJECT_MEDIA_ADD_PANEL
+    }
+  })
+  await w.get('[data-test-locator="dialogProjectMedia-addOfflineMediaButton"]').trigger('click')
+  expect(click).toHaveBeenCalledTimes(1)
+  await w.get('[data-test-locator="dialogProjectMedia-localIntake-addMore"]').trigger('click')
+  expect(click).toHaveBeenCalledTimes(2)
+  const columnVm = w.vm as unknown as {
+    localFileInputRef: HTMLInputElement | null
+  }
+  columnVm.localFileInputRef = null
+  await w.get('[data-test-locator="dialogProjectMedia-localIntake-addMore"]').trigger('click')
+  expect(click).toHaveBeenCalledTimes(2)
+  const file = new File(['a'], 'shot.png', { type: 'image/png' })
+  const input = w.get('[data-test-locator="dialogProjectMedia-localFileInput"]')
+  Object.defineProperty(input.element, 'files', {
+    configurable: true,
+    value: {
+      0: file,
+      length: 1
+    }
+  })
+  await input.trigger('change')
+  const picked = w.emitted('acceptLocalSources')
+  expect(picked?.[0]?.[0]).toEqual([
+    expect.objectContaining({ name: 'shot.png' })
+  ])
+  const dropZone = w.get('[data-test-locator="dialogProjectMedia-addDropZone"]')
+  expect(dropZone.classes()).not.toContain('dialogProjectMedia__addDropZone--dragOver')
+  await dropZone.trigger('dragenter')
+  await dropZone.trigger('dragover')
+  expect(dropZone.classes()).toContain('dialogProjectMedia__addDropZone--dragOver')
+  await dropZone.trigger('dragenter')
+  await dropZone.trigger('dragleave')
+  expect(dropZone.classes()).toContain('dialogProjectMedia__addDropZone--dragOver')
+  await dropZone.trigger('drop')
+  expect(dropZone.classes()).not.toContain('dialogProjectMedia__addDropZone--dragOver')
+  await dropZone.trigger('dragleave')
+  expect(dropZone.classes()).not.toContain('dialogProjectMedia__addDropZone--dragOver')
+  expect(w.emitted('acceptLocalSources')).toHaveLength(1)
+  const blank = new File(['b'], '   ', { type: 'image/png' })
+  Object.defineProperty(input.element, 'files', {
+    configurable: true,
+    value: {
+      0: blank,
+      length: 1
+    }
+  })
+  await input.trigger('change')
+  expect(w.emitted('acceptLocalSources')).toHaveLength(1)
+  const dropEvent = new Event('drop', {
+    bubbles: true,
+    cancelable: true
+  })
+  Object.defineProperty(dropEvent, 'dataTransfer', {
+    value: {
+      files: {
+        0: file,
+        length: 1
+      }
+    }
+  })
+  w.get('[data-test-locator="dialogProjectMedia-addDropZone"]').element.dispatchEvent(dropEvent)
+  expect(w.emitted('acceptLocalSources')).toHaveLength(2)
+  w.unmount()
+  click.mockRestore()
+})

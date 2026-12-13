@@ -7,11 +7,18 @@ import type {
 import type { T_dialogName } from 'app/types/T_appDialogsAndDocuments'
 import type {
   I_faProjectMedia,
+  I_faProjectMediaLocalIntakeRow,
   I_faProjectMediaMassEditRow,
   T_faProjectMediaPanel
 } from 'app/types/I_faProjectMediaDomain'
 
+import { FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL } from 'app/src/scripts/faProjectMedia/functions/faProjectMediaPanel'
 import { collectDialogProjectMediaBound } from './functions/collectDialogProjectMediaBound'
+import {
+  createDialogProjectMediaLocalIntakeApi,
+  createFaProjectMediaLocalIntakeId,
+  revokeFaProjectMediaLocalIntakeObjectUrl
+} from './dialogProjectMediaLocalIntakeWiring'
 import { bindFaProjectMediaSingleEditSlideEscape } from './functions/dialogProjectMediaSingleEditEscape'
 import { wireDialogProjectMediaSingleEditPersistence } from './functions/dialogProjectMediaSingleEditNav'
 import {
@@ -34,6 +41,14 @@ export function bindUseDialogProjectMedia (
   const onlineUrlsDraft = deps.ref('')
   const massEditRows = deps.ref([] as I_faProjectMediaMassEditRow[])
   const listMediaItems = deps.ref([] as I_faProjectMedia[])
+  const localIntakeRows = deps.ref([] as I_faProjectMediaLocalIntakeRow[])
+  const localIntake = createDialogProjectMediaLocalIntakeApi({
+    createId: createFaProjectMediaLocalIntakeId,
+    localIntakeRows,
+    revokeObjectUrl: revokeFaProjectMediaLocalIntakeObjectUrl,
+    selectedPanel
+  })
+  localIntake.watchLocalIntake(deps.watch, dialogModel)
   const listLoadGeneration = { value: 0 }
   const isMassEditPanel = deps.computed(() => {
     return selectedPanel.value === massEditPanel
@@ -43,6 +58,12 @@ export function bindUseDialogProjectMedia (
   })
   const isOnlineUrlsSubmitDisabled = deps.computed(() => {
     return !deps.hasFaProjectMediaOnlineUrlDraftContent(onlineUrlsDraft.value)
+  })
+  const isLocalIntakePanel = deps.computed(() => {
+    return selectedPanel.value === FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL
+  })
+  const isProcessLocalMediaDisabled = deps.computed(() => {
+    return localIntakeRows.value.length === 0
   })
   const singleEdit = deps.bindSingleEdit({
     applyListLoad: deps.applyListLoad,
@@ -75,11 +96,15 @@ export function bindUseDialogProjectMedia (
     deps,
     dialogModel,
     documentName,
+    acceptLocalMediaFiles: localIntake.acceptLocalMediaFiles,
     isAddOnlineUrlsPanel,
+    isLocalIntakePanel,
     isMassEditPanel,
     isOnlineUrlsSubmitDisabled,
+    isProcessLocalMediaDisabled,
     listLoadGeneration,
     listMediaItems,
+    localIntakeRows,
     massEditRows,
     onlineUrlsDraft,
     props,
@@ -94,6 +119,7 @@ function bindDialogProjectMediaSessionChrome (
 ): I_dialogProjectMediaBound {
   const isPersistent = input.deps.computed(() => {
     return input.deps.resolveFaProjectMediaDialogPersistent({
+      localIntakeHasRows: input.localIntakeRows.value.length > 0,
       onlineUrlsDraft: input.onlineUrlsDraft.value,
       selectedPanel: input.selectedPanel.value,
       singleEditDirty: input.singleEdit.isSingleEditDirty.value
@@ -137,14 +163,18 @@ function bindDialogProjectMediaSessionChrome (
     }
   })
   return collectDialogProjectMediaBound({
+    acceptLocalMediaFiles: input.acceptLocalMediaFiles,
     dialogModel: input.dialogModel,
     dialogTitleI18nKey,
     documentName: input.documentName,
     isAddOnlineUrlsPanel: input.isAddOnlineUrlsPanel,
+    isLocalIntakePanel: input.isLocalIntakePanel,
     isMassEditPanel: input.isMassEditPanel,
     isOnlineUrlsSubmitDisabled: input.isOnlineUrlsSubmitDisabled,
     isPersistent,
+    isProcessLocalMediaDisabled: input.isProcessLocalMediaDisabled,
     listMediaItems: input.listMediaItems,
+    localIntakeRows: input.localIntakeRows,
     massEditRows: input.massEditRows,
     onlineUrlsDraft: input.onlineUrlsDraft,
     saveAndBackToList,

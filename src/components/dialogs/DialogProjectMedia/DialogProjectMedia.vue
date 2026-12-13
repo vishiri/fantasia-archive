@@ -12,6 +12,7 @@
         :class="['dialogComponent__content', 'dialogProjectMedia__body', `${documentName}`, 'q-mb-lg', 'q-pt-none', 'q-px-none']"
       >
         <DialogProjectMediaPanelsColumn
+          v-model:local-intake-rows="localIntakeRows"
           v-model:mass-edit-rows="massEditRows"
           v-model:online-urls-draft="onlineUrlsDraft"
           v-model:search-query="searchQuery"
@@ -19,6 +20,7 @@
           :is-single-edit-save-disabled="isSingleEditSaveDisabled"
           :list-media-items="listMediaItems"
           :selected-panel="selectedPanel"
+          @accept-local-sources="acceptLocalMediaFiles"
           @add-new="selectedPanel = 'mediaAdd'"
           @add-online-media="showAddOnlineUrlsPanel"
           @select-list-item="openSingleEditSlide"
@@ -86,6 +88,30 @@
         />
       </q-card-actions>
       <q-card-actions
+        v-else-if="isLocalIntakePanel"
+        align="right"
+        class="q-mb-lg q-px-md dialogProjectMedia__cardActions"
+      >
+        <q-btn
+          class="dialogProjectMedia__cardActionButton"
+          color="primary-bright"
+          data-test-locator="dialogProjectMedia-button-processLocalMedia"
+          :disable="isProcessLocalMediaDisabled"
+          :label="$t('dialogs.projectMedia.localIntakeProcessButton')"
+          no-wrap
+          outline
+        />
+        <q-btn
+          v-close-popup
+          class="dialogProjectMedia__cardActionButton"
+          color="accent"
+          data-test-locator="dialogProjectMedia-button-close"
+          flat
+          :label="$t('dialogs.projectMedia.closeButton')"
+          no-wrap
+        />
+      </q-card-actions>
+      <q-card-actions
         v-else-if="showGenericClose"
         align="around"
         class="q-mb-lg"
@@ -149,18 +175,22 @@ const {
   closeSingleEditDialog,
   closeSingleEditSlide,
   discardSingleEditSlide,
+  acceptLocalMediaFiles,
   dialogModel,
   dialogTitleI18nKey,
   documentName,
   isAddOnlineUrlsPanel,
+  isLocalIntakePanel,
   isMassEditPanel,
   isOnlineUrlsSubmitDisabled,
   isPersistent,
+  isProcessLocalMediaDisabled,
   isSingleEditSaveDisabled,
   isSingleEditSlideOpen,
   isSlideNextDisabled,
   isSlidePreviousDisabled,
   listMediaItems,
+  localIntakeRows,
   massEditRows,
   onlineUrlsDraft,
   openSingleEditSlide,

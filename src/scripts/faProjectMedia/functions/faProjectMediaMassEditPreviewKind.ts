@@ -16,6 +16,22 @@ const audioExtensions = new Set([
   'weba'
 ])
 
+const imageExtensions = new Set([
+  'apng',
+  'avif',
+  'bmp',
+  'gif',
+  'ico',
+  'jfif',
+  'jpeg',
+  'jpg',
+  'png',
+  'svg',
+  'tif',
+  'tiff',
+  'webp'
+])
+
 const videoExtensions = new Set([
   'm4v',
   'mov',
@@ -64,6 +80,27 @@ export function resolveFaProjectMediaMassEditPreviewKind (
     return 'audio'
   }
   return 'image'
+}
+
+/**
+ * Local-file thumbnail kind. A known image, video, or audio extension uses that
+ * preview. No extension still tries as an image. Any other extension is a file
+ * the preview cannot draw.
+ */
+export function resolveFaProjectMediaLocalIntakePreviewKind (
+  fileName: string
+): 'audio' | 'image' | 'unsupported' | 'video' {
+  const extension = readFaProjectMediaUrlPathExtension(fileName)
+  if (videoExtensions.has(extension)) {
+    return 'video'
+  }
+  if (audioExtensions.has(extension)) {
+    return 'audio'
+  }
+  if (extension.length === 0 || imageExtensions.has(extension)) {
+    return 'image'
+  }
+  return 'unsupported'
 }
 
 /**

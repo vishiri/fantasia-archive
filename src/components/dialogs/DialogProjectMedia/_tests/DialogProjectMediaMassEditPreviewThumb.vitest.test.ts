@@ -155,7 +155,7 @@ test('Test that DialogProjectMediaMassEditPreviewThumb emits audio metadata load
  * DialogProjectMediaMassEditPreviewThumb
  * Embed success glyph uses the file-code icon name.
  */
-test('Test that DialogProjectMediaMassEditPreviewThumb shows an embed type icon', () => {
+test('Test that DialogProjectMediaMassEditPreviewThumb shows an embed type icon', async () => {
   const w = mountThumb({
     showTypeIcon: true,
     typeIconName: 'fa-solid fa-file-code'
@@ -167,6 +167,11 @@ test('Test that DialogProjectMediaMassEditPreviewThumb shows an embed type icon'
   expect(
     w.get('[data-test-locator="dialogProjectMedia-massEdit-previewTypeIcon-row-1"]').attributes('color')
   ).toBe('accent')
+  expect(
+    w.get('[data-test-locator="dialogProjectMedia-massEdit-previewTypeIcon-row-1"]').attributes('data-test-tooltip-text')
+  ).toBe('')
+  await w.setProps({ typeIconTooltip: 'Unsupported file type' })
+  expect(w.text()).toContain('Unsupported file type')
   w.unmount()
 })
 
@@ -221,7 +226,7 @@ test('Test that DialogProjectMediaMassEditPreviewThumb shows a caption overlay',
  * DialogProjectMediaMassEditPreviewThumb
  * List size uses the list BEM modifier.
  */
-test('Test that DialogProjectMediaMassEditPreviewThumb can render at list size', () => {
+test('Test that DialogProjectMediaMassEditPreviewThumb can render at list size', async () => {
   const w = mount(DialogProjectMediaMassEditPreviewThumb, {
     global: thumbGlobal,
     props: {
@@ -243,6 +248,10 @@ test('Test that DialogProjectMediaMassEditPreviewThumb can render at list size',
   expect(
     w.get('[data-test-locator="dialogProjectMedia-massEdit-preview-row-1"]').classes()
   ).toContain('dialogProjectMediaMassEditPreviewThumb--list')
+  await w.setProps({ thumbSize: 'localIntake' })
+  expect(
+    w.get('[data-test-locator="dialogProjectMedia-massEdit-preview-row-1"]').classes()
+  ).toContain('dialogProjectMediaMassEditPreviewThumb--localIntake')
   w.unmount()
 })
 

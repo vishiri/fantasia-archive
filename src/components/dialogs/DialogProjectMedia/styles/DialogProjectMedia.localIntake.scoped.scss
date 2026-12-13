@@ -1,0 +1,64 @@
+.dialogProjectMedia__localIntake {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.dialogProjectMedia__localIntakeToolbar {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  padding-block: $dialogProjectMedia-listHeader-glowClearance;
+  padding-inline: $dialogProjectMedia-body-paddingInline;
+}
+
+.dialogProjectMedia__localIntakeAddMore {
+  flex: 0 0 auto;
+}
+
+.dialogProjectMedia__localIntakeList {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  padding-inline: $dialogProjectMedia-body-paddingInline;
+}
+
+.dialogProjectMedia__localIntakeDivider {
+  background-color: $dialogProjectMedia-massEditItemDivider-color;
+  flex-shrink: 0;
+  height: $dialogProjectMedia-massEditItemDivider-height;
+}
+
+.dialogProjectMedia__localIntakeRow {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  gap: $dialogProjectMedia-massEditBlock-innerGap;
+  padding-block: $dialogProjectMedia-massEditItemDivider-marginBlock;
+}
+
+.dialogProjectMedia__localIntakeThumb {
+  flex: 0 0 auto;
+}
+
+.dialogProjectMedia__localIntakeName {
+  flex: 1 1 auto;
+  min-width: $dialogProjectMedia-massEditCellInput-minWidth;
+}
+
+.dialogProjectMedia__localIntakeFileType {
+  flex: 0 0 $dialogProjectMedia-localIntakeFileType-width;
+  width: $dialogProjectMedia-localIntakeFileType-width;
+}
+
+.dialogProjectMedia__localIntakeSubtype {
+  flex: 0 0 calc(22rem + 50px);
+  min-width: $dialogProjectMedia-massEditCellInput-minWidth;
+}
+
+.dialogProjectMedia__localIntakeRemove {
+  flex: 0 0 auto;
+}

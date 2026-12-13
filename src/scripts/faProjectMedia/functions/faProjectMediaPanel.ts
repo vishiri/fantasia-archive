@@ -6,6 +6,9 @@ export const FA_DIALOG_PROJECT_MEDIA_LIST_PANEL = 'mediaList'
 /** Horizontal panel id for adding media. */
 export const FA_DIALOG_PROJECT_MEDIA_ADD_PANEL = 'mediaAdd'
 
+/** Horizontal panel id for processing picked local files. */
+export const FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL = 'mediaAddLocal'
+
 /** Horizontal panel id for pasting online media URLs. */
 export const FA_DIALOG_PROJECT_MEDIA_ADD_ONLINE_URLS_PANEL = 'mediaAddOnlineUrls'
 
@@ -20,6 +23,9 @@ function isKnownFaProjectMediaPanel (value: unknown): value is T_faProjectMediaP
     return true
   }
   if (value === FA_DIALOG_PROJECT_MEDIA_ADD_PANEL) {
+    return true
+  }
+  if (value === FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL) {
     return true
   }
   if (value === FA_DIALOG_PROJECT_MEDIA_ADD_ONLINE_URLS_PANEL) {
@@ -64,11 +70,13 @@ export function resolveFaProjectMediaOpenPanel (input: {
 
 /**
  * Project Media q-dialog persistent flag for the active slide only.
- * Mass edit is always sticky. Add drop zone is never sticky. URL paste is sticky
- * when the textarea has non-whitespace. List stays sticky. Single edit is sticky
- * only while the loaded row is dirty.
+ * Mass edit is always sticky. Add drop zone is never sticky. Local intake is
+ * sticky while the list has rows. URL paste is sticky when the textarea has
+ * non-whitespace. List stays sticky. Single edit is sticky only while the
+ * loaded row is dirty.
  */
 export function resolveFaProjectMediaDialogPersistent (input: {
+  localIntakeHasRows?: boolean
   onlineUrlsDraft: string
   selectedPanel: T_faProjectMediaPanel
   singleEditDirty: boolean
@@ -81,6 +89,9 @@ export function resolveFaProjectMediaDialogPersistent (input: {
   }
   if (input.selectedPanel === FA_DIALOG_PROJECT_MEDIA_ADD_PANEL) {
     return false
+  }
+  if (input.selectedPanel === FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL) {
+    return input.localIntakeHasRows === true
   }
   if (input.selectedPanel === FA_DIALOG_PROJECT_MEDIA_SINGLE_EDIT_PANEL) {
     return input.singleEditDirty
@@ -96,6 +107,9 @@ export function resolveFaProjectMediaDialogTitleI18nKey (
 ): string {
   if (selectedPanel === FA_DIALOG_PROJECT_MEDIA_ADD_PANEL) {
     return 'dialogs.projectMedia.titleAdd'
+  }
+  if (selectedPanel === FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL) {
+    return 'dialogs.projectMedia.titleAddLocal'
   }
   if (selectedPanel === FA_DIALOG_PROJECT_MEDIA_ADD_ONLINE_URLS_PANEL) {
     return 'dialogs.projectMedia.titleAddOnline'

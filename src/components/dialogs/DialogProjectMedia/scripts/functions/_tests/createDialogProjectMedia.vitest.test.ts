@@ -68,6 +68,7 @@ function isFaProjectMediaMassEditRowDirty (
 }
 
 function resolveFaProjectMediaDialogPersistent (input: {
+  localIntakeHasRows?: boolean
   onlineUrlsDraft: string
   selectedPanel: string
   singleEditDirty: boolean
@@ -81,6 +82,9 @@ function resolveFaProjectMediaDialogPersistent (input: {
   if (input.selectedPanel === 'mediaAdd') {
     return false
   }
+  if (input.selectedPanel === 'mediaAddLocal') {
+    return input.localIntakeHasRows === true
+  }
   if (input.selectedPanel === 'mediaSingleEdit') {
     return input.singleEditDirty
   }
@@ -90,6 +94,9 @@ function resolveFaProjectMediaDialogPersistent (input: {
 function resolveFaProjectMediaDialogTitleI18nKey (selectedPanel: string): string {
   if (selectedPanel === 'mediaAdd') {
     return 'dialogs.projectMedia.titleAdd'
+  }
+  if (selectedPanel === 'mediaAddLocal') {
+    return 'dialogs.projectMedia.titleAddLocal'
   }
   if (selectedPanel === 'mediaAddOnlineUrls') {
     return 'dialogs.projectMedia.titleAddOnline'
@@ -166,6 +173,7 @@ function createHarness (opts?: {
     normalizeFaProjectMediaPanel: (value) => {
       if (
         value === 'mediaAdd' ||
+        value === 'mediaAddLocal' ||
         value === 'mediaAddOnlineUrls' ||
         value === 'mediaList' ||
         value === 'mediaMassEdit' ||

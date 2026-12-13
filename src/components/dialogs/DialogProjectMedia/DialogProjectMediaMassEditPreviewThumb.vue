@@ -3,6 +3,7 @@
     class="dialogProjectMediaMassEditPreviewThumb"
     :class="{
       'dialogProjectMediaMassEditPreviewThumb--list': thumbSize === 'list',
+      'dialogProjectMediaMassEditPreviewThumb--localIntake': thumbSize === 'localIntake',
       'dialogProjectMediaMassEditPreviewThumb--previewError': showWarning,
       'dialogProjectMediaMassEditPreviewThumb--previewGlyph': showPreviewGlyph,
       'dialogProjectMediaMassEditPreviewThumb--singleEdit': isSingleEdit,
@@ -29,8 +30,12 @@
       class="dialogProjectMediaMassEditPreviewThumb__typeIcon fa-color-glyph"
       color="accent"
       :data-test-locator="`${locatorPrefix}TypeIcon-${rowId}`"
+      :data-test-tooltip-text="typeIconTooltip"
       :name="typeIconName"
     />
+    <q-tooltip v-if="showGlyphTypeIcon && typeIconTooltip.length > 0">
+      {{ typeIconTooltip }}
+    </q-tooltip>
     <!-- Image bitmap; hidden until load -->
     <img
       v-if="showImage"
@@ -118,12 +123,14 @@ const props = withDefaults(defineProps<{
   showWarning: boolean
   thumbSize?: T_faProjectMediaPreviewThumbSize
   typeIconName: string
+  typeIconTooltip?: string
   warningTooltip: string
 }>(), {
   caption: '',
   embedHtml: '',
   locatorPrefix: 'dialogProjectMedia-massEdit-preview',
-  thumbSize: 'massEdit'
+  thumbSize: 'massEdit',
+  typeIconTooltip: ''
 })
 
 const caption = computed(() => props.caption ?? '')
@@ -132,6 +139,7 @@ const locatorPrefix = computed(() => {
   return props.locatorPrefix ?? 'dialogProjectMedia-massEdit-preview'
 })
 const thumbSize = computed(() => props.thumbSize ?? 'massEdit')
+const typeIconTooltip = computed(() => props.typeIconTooltip ?? '')
 const isSingleEdit = computed(() => thumbSize.value === 'singleEdit')
 const isSingleEditEmbed = computed(() => {
   return isSingleEdit.value &&

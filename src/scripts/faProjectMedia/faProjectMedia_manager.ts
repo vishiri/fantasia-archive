@@ -7,8 +7,21 @@ import {
   normalizeFaProjectMediaPanel,
   resolveFaProjectMediaDialogPersistent,
   resolveFaProjectMediaDialogTitleI18nKey,
-  resolveFaProjectMediaOpenPanel
+  resolveFaProjectMediaOpenPanel,
+  FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL
 } from './functions/faProjectMediaPanel'
+import {
+  createFaProjectMediaLocalIntakeRows,
+  isFaProjectMediaLocalIntakeInternalType,
+  listRemovedFaProjectMediaLocalIntakeRows,
+  patchFaProjectMediaLocalIntakeRow,
+  prependFaProjectMediaLocalIntakeRows,
+  readFaProjectMediaLocalFileSources,
+  readFaProjectMediaLocalIntakeDisplayName,
+  releaseFaProjectMediaLocalIntakeObjectUrls,
+  removeFaProjectMediaLocalIntakeRow,
+  splitFaProjectMediaLocalIntakeFileName
+} from './functions/faProjectMediaLocalIntake'
 import {
   FA_PROJECT_MEDIA_AUDIO_CONTROLS_RELAYOUT_MS,
   relayoutFaProjectMediaAudioControls
@@ -22,6 +35,7 @@ import {
 } from './functions/faProjectMediaMassEditPreview'
 import { createFaProjectMediaMassEditPreviewBindFactory } from './functions/faProjectMediaMassEditPreviewBind'
 import {
+  resolveFaProjectMediaLocalIntakePreviewKind,
   resolveFaProjectMediaMassEditPreviewKind,
   resolveFaProjectMediaMassEditPreviewTypeIconName
 } from './functions/faProjectMediaMassEditPreviewKind'
@@ -72,6 +86,7 @@ export const createFaProjectMediaMassEditPreviewBind = createFaProjectMediaMassE
 })
 
 export {
+  FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL,
   FA_DIALOG_PROJECT_MEDIA_ADD_ONLINE_URLS_PANEL,
   FA_DIALOG_PROJECT_MEDIA_ADD_PANEL,
   FA_DIALOG_PROJECT_MEDIA_LIST_PANEL,
@@ -86,6 +101,7 @@ export {
   applyFaProjectMediaMassEditTypePatch,
   buildFaProjectMediaListFilterKindOptions,
   buildFaProjectMediaMassEditSelectOptionLists,
+  createFaProjectMediaLocalIntakeRows,
   createFaProjectMediaMassEditRowsFromOnlineUrlsDraft,
   faProjectMediaExternalTypeHelpKeys,
   faProjectMediaInternalTypeHelpKeys,
@@ -94,25 +110,37 @@ export {
   hasFaProjectMediaOnlineUrlDraftContent,
   isFaProjectMediaExternalType,
   isFaProjectMediaInternalType,
+  isFaProjectMediaLocalIntakeInternalType,
   isFaProjectMediaMassEditRowDirty,
   isFaProjectMediaType,
   mapFaProjectMediaMassEditRowToUpsertItem,
   mapFaProjectMediaMassEditRowsToUpsertItems,
+  listRemovedFaProjectMediaLocalIntakeRows,
   mapFaProjectMediaToMassEditRow,
   markFaProjectMediaMassEditPreviewFailed,
   markFaProjectMediaMassEditPreviewLoaded,
   normalizeFaProjectMediaPanel,
+  patchFaProjectMediaLocalIntakeRow,
+  prependFaProjectMediaLocalIntakeRows,
   prefixFaProjectMediaListFilterSubtypeOptions,
+  readFaProjectMediaLocalFileSources,
+  readFaProjectMediaLocalIntakeDisplayName,
   readFaSelectInputObjectId,
+  releaseFaProjectMediaLocalIntakeObjectUrls,
   relayoutFaProjectMediaAudioControls,
   resolveFaProjectMediaDialogPersistent,
   resolveFaProjectMediaDialogTitleI18nKey,
   resolveFaProjectMediaDisplayNameFromUrl,
+  removeFaProjectMediaLocalIntakeRow,
   resolveFaProjectMediaLocalAddMediumLabelKey,
+  resolveFaProjectMediaLocalIntakePreviewKind,
   resolveFaProjectMediaMassEditFieldEnablement,
+  resolveFaProjectMediaMassEditPreviewKind,
+  resolveFaProjectMediaMassEditPreviewTypeIconName,
   resolveFaProjectMediaMassEditPreviewUrl,
   resolveFaProjectMediaOpenPanel,
   resolveFaProjectMediaThumbCaption,
   selectFaProjectMediaMassEditOptionById,
+  splitFaProjectMediaLocalIntakeFileName,
   splitFaProjectMediaOnlineUrlDraftLines
 }

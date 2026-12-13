@@ -31,6 +31,7 @@
 
 .dialogProjectMedia__listAddNew {
   flex: 0 0 auto;
+  margin-inline-start: auto;
 }
 
 .dialogProjectMedia__listHeaderFilters {
@@ -39,7 +40,7 @@
   flex: 1 1 auto;
   flex-wrap: wrap;
   gap: $dialogProjectMedia-listHeader-gap;
-  justify-content: flex-end;
+  justify-content: flex-start;
   min-width: 0;
 }
 

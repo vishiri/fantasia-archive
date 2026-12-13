@@ -13,6 +13,10 @@
     margin-top: $dialogProjectMedia-typeHelp-lineGap;
   }
 
+  &__helpText {
+    white-space: pre-line;
+  }
+
   &__select {
     flex: 1 1 auto;
     min-width: 0;

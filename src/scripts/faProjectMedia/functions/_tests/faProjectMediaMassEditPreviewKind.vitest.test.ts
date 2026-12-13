@@ -5,6 +5,7 @@ import {
   FA_PROJECT_MEDIA_PREVIEW_ICON_EMBED,
   FA_PROJECT_MEDIA_PREVIEW_ICON_VIDEO,
   readFaProjectMediaUrlPathExtension,
+  resolveFaProjectMediaLocalIntakePreviewKind,
   resolveFaProjectMediaMassEditPreviewKind,
   resolveFaProjectMediaMassEditPreviewTypeIconName
 } from '../faProjectMediaMassEditPreviewKind'
@@ -38,6 +39,18 @@ test('Test that resolveFaProjectMediaMassEditPreviewKind maps extensions', () =>
   expect(resolveFaProjectMediaMassEditPreviewKind('https://cdn.example.com/track.mp3')).toBe('audio')
   expect(resolveFaProjectMediaMassEditPreviewKind('https://cdn.example.com/note.md')).toBe('image')
   expect(resolveFaProjectMediaMassEditPreviewKind('https://cdn.example.com/note.json')).toBe('image')
+})
+
+/**
+ * resolveFaProjectMediaLocalIntakePreviewKind
+ * Known image, video, and audio extensions preview. Other extensions do not.
+ */
+test('Test that resolveFaProjectMediaLocalIntakePreviewKind marks unknown extensions', () => {
+  expect(resolveFaProjectMediaLocalIntakePreviewKind('shot.png')).toBe('image')
+  expect(resolveFaProjectMediaLocalIntakePreviewKind('clip.mp4')).toBe('video')
+  expect(resolveFaProjectMediaLocalIntakePreviewKind('song.mp3')).toBe('audio')
+  expect(resolveFaProjectMediaLocalIntakePreviewKind('Spooky Autumn in Brno.docx')).toBe('unsupported')
+  expect(resolveFaProjectMediaLocalIntakePreviewKind('notes')).toBe('image')
 })
 
 /**

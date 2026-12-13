@@ -98,6 +98,23 @@ export const useDialogProjectMedia = dialogProjectMediaApi.useDialogProjectMedia
 
 export { FA_DIALOG_PROJECT_MEDIA_SINGLE_EDIT_SLIDE_MS }
 export {
+  buildFaProjectMediaMassEditSelectOptionLists,
+  faProjectMediaInternalTypeHelpKeys,
+  patchFaProjectMediaLocalIntakeRow,
+  readFaProjectMediaLocalFileSources,
+  readFaProjectMediaLocalIntakeDisplayName,
+  readFaSelectInputObjectId,
+  removeFaProjectMediaLocalIntakeRow,
+  splitFaProjectMediaLocalIntakeFileName,
+  resolveFaProjectMediaLocalIntakePreviewKind,
+  resolveFaProjectMediaMassEditPreviewKind,
+  resolveFaProjectMediaMassEditPreviewTypeIconName,
+  selectFaProjectMediaMassEditOptionById
+} from 'app/src/scripts/faProjectMedia/faProjectMedia_manager'
+export {
+  createObjectUrlForLocalMediaFile
+} from './dialogProjectMediaLocalIntakeWiring'
+export {
   applyDialogProjectMediaSingleEditSlideArrowKeydown,
   createDialogProjectMediaSingleEditSlideNavActions
 } from './functions/dialogProjectMediaSingleEditSlideArrowNav'

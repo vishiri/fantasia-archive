@@ -9,7 +9,6 @@ export const faProjectMediaExternalTypeHelpKeys = [
 export const faProjectMediaInternalTypeHelpKeys = [
   'dialogs.projectMedia.singleEditInternalTypeHelpEmbedded',
   'dialogs.projectMedia.singleEditInternalTypeHelpLinkedInProject',
-  'dialogs.projectMedia.singleEditInternalTypeHelpLinkedInProjectNote',
   'dialogs.projectMedia.singleEditInternalTypeHelpLinkedOutside'
 ]
 

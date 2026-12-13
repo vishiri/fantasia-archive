@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 
 import {
+  FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL,
   FA_DIALOG_PROJECT_MEDIA_ADD_ONLINE_URLS_PANEL,
   FA_DIALOG_PROJECT_MEDIA_ADD_PANEL,
   FA_DIALOG_PROJECT_MEDIA_LIST_PANEL,
@@ -22,6 +23,9 @@ test('Test that normalizeFaProjectMediaPanel maps known ids and garbage to list'
   )
   expect(normalizeFaProjectMediaPanel(FA_DIALOG_PROJECT_MEDIA_ADD_PANEL)).toBe(
     FA_DIALOG_PROJECT_MEDIA_ADD_PANEL
+  )
+  expect(normalizeFaProjectMediaPanel(FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL)).toBe(
+    FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL
   )
   expect(normalizeFaProjectMediaPanel(FA_DIALOG_PROJECT_MEDIA_ADD_ONLINE_URLS_PANEL)).toBe(
     FA_DIALOG_PROJECT_MEDIA_ADD_ONLINE_URLS_PANEL
@@ -65,6 +69,10 @@ test('Test that resolveFaProjectMediaOpenPanel prefers explicit ids then add or 
     hasAnyMedia: true,
     initialPanelRaw: FA_DIALOG_PROJECT_MEDIA_MASS_EDIT_PANEL
   })).toBe(FA_DIALOG_PROJECT_MEDIA_MASS_EDIT_PANEL)
+  expect(resolveFaProjectMediaOpenPanel({
+    hasAnyMedia: false,
+    initialPanelRaw: FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL
+  })).toBe(FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL)
   expect(resolveFaProjectMediaOpenPanel({
     hasAnyMedia: false,
     initialPanelRaw: FA_DIALOG_PROJECT_MEDIA_ADD_ONLINE_URLS_PANEL
@@ -116,6 +124,23 @@ test('Test that resolveFaProjectMediaDialogPersistent follows the active panel o
     selectedPanel: FA_DIALOG_PROJECT_MEDIA_SINGLE_EDIT_PANEL,
     singleEditDirty: true
   })).toBe(true)
+  expect(resolveFaProjectMediaDialogPersistent({
+    localIntakeHasRows: false,
+    onlineUrlsDraft: '',
+    selectedPanel: FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL,
+    singleEditDirty: false
+  })).toBe(false)
+  expect(resolveFaProjectMediaDialogPersistent({
+    onlineUrlsDraft: '',
+    selectedPanel: FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL,
+    singleEditDirty: false
+  })).toBe(false)
+  expect(resolveFaProjectMediaDialogPersistent({
+    localIntakeHasRows: true,
+    onlineUrlsDraft: '',
+    selectedPanel: FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL,
+    singleEditDirty: false
+  })).toBe(true)
 })
 
 /**
@@ -129,6 +154,8 @@ test('Test that resolveFaProjectMediaDialogTitleI18nKey follows the active panel
     .toBe('dialogs.projectMedia.titleSingle')
   expect(resolveFaProjectMediaDialogTitleI18nKey(FA_DIALOG_PROJECT_MEDIA_ADD_PANEL))
     .toBe('dialogs.projectMedia.titleAdd')
+  expect(resolveFaProjectMediaDialogTitleI18nKey(FA_DIALOG_PROJECT_MEDIA_ADD_LOCAL_PANEL))
+    .toBe('dialogs.projectMedia.titleAddLocal')
   expect(resolveFaProjectMediaDialogTitleI18nKey(FA_DIALOG_PROJECT_MEDIA_ADD_ONLINE_URLS_PANEL))
     .toBe('dialogs.projectMedia.titleAddOnline')
   expect(resolveFaProjectMediaDialogTitleI18nKey(FA_DIALOG_PROJECT_MEDIA_MASS_EDIT_PANEL))

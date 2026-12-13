@@ -16,6 +16,11 @@
     width: $dialogProjectMedia-listThumb-height;
   }
 
+  &--localIntake {
+    height: $dialogProjectMedia-localIntakeThumb-size;
+    width: $dialogProjectMedia-localIntakeThumb-size;
+  }
+
   &--previewError {
     border-color: $dialogProjectMedia-massEditThumb-previewErrorBorderColor;
   }

@@ -1,16 +1,6 @@
 <template>
   <div class="dialogProjectMedia__listPanel">
     <div class="dialogProjectMedia__listHeader">
-      <q-btn
-        class="dialogProjectMedia__listAddNew"
-        color="primary-bright"
-        data-test-locator="dialogProjectMedia-listAddNew"
-        icon="mdi-plus"
-        :label="$t('dialogs.projectMedia.listAddNewButton')"
-        no-wrap
-        outline
-        @click="emit('addNew')"
-      />
       <div class="dialogProjectMedia__listHeaderFilters">
         <FaSelectInput
           v-model="typeSelection"
@@ -66,6 +56,16 @@
           </q-input>
         </div>
       </div>
+      <q-btn
+        class="dialogProjectMedia__listAddNew"
+        color="primary-bright"
+        data-test-locator="dialogProjectMedia-listAddNew"
+        icon="mdi-plus"
+        :label="$t('dialogs.projectMedia.listAddNewButton')"
+        no-wrap
+        outline
+        @click="emit('addNew')"
+      />
     </div>
     <div class="dialogProjectMedia__listScroll hasScrollbar">
       <DialogProjectMediaListGrid

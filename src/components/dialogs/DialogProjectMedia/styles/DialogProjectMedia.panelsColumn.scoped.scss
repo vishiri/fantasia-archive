@@ -1,3 +1,7 @@
+.dialogProjectMedia__localFileInput {
+  display: none;
+}
+
 .dialogProjectMedia__tabPanelsHost {
   display: flex;
   flex: 1 1 auto;
@@ -54,64 +58,6 @@
 
 .dialogProjectMedia__panelTitle {
   flex: 0 0 auto;
-}
-
-.dialogProjectMedia__addDropZone {
-  align-items: center;
-  border: $dialogProjectMedia-addDropZone-borderWidth dashed $dialogProjectMedia-addDropZone-borderColor;
-  border-radius: $dialogProjectMedia-addDropZone-borderRadius;
-  box-sizing: border-box;
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  height: 100%;
-  justify-content: center;
-  margin-inline: $dialogProjectMedia-body-paddingInline;
-  min-height: 0;
-  min-width: 0;
-  width: auto;
-}
-
-.dialogProjectMedia__addDropZoneHint {
-  flex: 0 0 auto;
-  margin-bottom: 0;
-  margin-top: 0;
-
-  &--or {
-    font-size: $dialogProjectMedia-addDropZone-hintOr-fontSize;
-    padding-bottom: $dialogProjectMedia-addDropZone-hintOr-paddingBottom;
-    padding-top: $dialogProjectMedia-addDropZone-hintOr-paddingTop;
-  }
-
-  &--drag {
-    font-size: $dialogProjectMedia-addDropZone-hintDrag-fontSize;
-  }
-}
-
-.dialogProjectMedia__addChoiceRow {
-  align-items: stretch;
-  box-sizing: border-box;
-  display: flex;
-  flex: 0 0 auto;
-  flex-wrap: nowrap;
-  height: $dialogProjectMedia-addChoiceRow-height;
-}
-
-.dialogProjectMedia__addChoiceCol {
-  align-items: center;
-  display: flex;
-  flex: 0 0 $dialogProjectMedia-addChoiceBtn-width;
-  margin-left: $dialogProjectMedia-addChoiceCol-marginX;
-  margin-right: $dialogProjectMedia-addChoiceCol-marginX;
-  width: $dialogProjectMedia-addChoiceBtn-width;
-}
-
-.dialogProjectMedia__addChoiceBtn {
-  font-weight: $dialogProjectMedia-addChoiceBtn-fontWeight;
-  letter-spacing: $dialogProjectMedia-addChoiceBtn-letterSpacing;
-  min-height: $dialogProjectMedia-addChoiceBtn-minHeight;
-  text-transform: uppercase;
-  width: 100%;
 }
 
 .dialogProjectMedia__addOnlineUrls {

@@ -2,6 +2,8 @@ import type { I_dialogComponentStoreLike } from 'app/types/I_dialogComponentStor
 import type { T_dialogName } from 'app/types/T_appDialogsAndDocuments'
 import type {
   I_faProjectMedia,
+  I_faProjectMediaLocalIntakeRow,
+  I_faProjectMediaLocalIntakeSource,
   I_faProjectMediaMassEditRow,
   I_faProjectMediaUpsertItem,
   T_faProjectMediaPanel
@@ -102,6 +104,7 @@ export interface I_createDialogProjectMediaDeps {
   registerComponentDialogStackGuard: (dialogModel: I_ref<boolean>) => void
   resolveDialogComponentStore: () => I_dialogComponentStoreLike | null
   resolveFaProjectMediaDialogPersistent: (input: {
+    localIntakeHasRows?: boolean
     onlineUrlsDraft: string
     selectedPanel: T_faProjectMediaPanel
     singleEditDirty: boolean
@@ -131,11 +134,15 @@ export interface I_bindDialogProjectMediaSessionChromeInput {
   deps: I_createDialogProjectMediaDeps
   dialogModel: I_ref<boolean>
   documentName: I_ref<string>
+  acceptLocalMediaFiles: (sources: readonly I_faProjectMediaLocalIntakeSource[]) => void
   isAddOnlineUrlsPanel: I_computedRef<boolean>
+  isLocalIntakePanel: I_computedRef<boolean>
   isMassEditPanel: I_computedRef<boolean>
   isOnlineUrlsSubmitDisabled: I_computedRef<boolean>
+  isProcessLocalMediaDisabled: I_computedRef<boolean>
   listLoadGeneration: { value: number }
   listMediaItems: I_ref<I_faProjectMedia[]>
+  localIntakeRows: I_ref<I_faProjectMediaLocalIntakeRow[]>
   massEditRows: I_ref<I_faProjectMediaMassEditRow[]>
   onlineUrlsDraft: I_ref<string>
   props: I_dialogProjectMediaProps
@@ -149,11 +156,15 @@ export interface I_collectDialogProjectMediaBoundInput {
   dialogModel: I_ref<boolean>
   dialogTitleI18nKey: I_computedRef<string>
   documentName: I_ref<string>
+  acceptLocalMediaFiles: (sources: readonly I_faProjectMediaLocalIntakeSource[]) => void
   isAddOnlineUrlsPanel: I_computedRef<boolean>
+  isLocalIntakePanel: I_computedRef<boolean>
   isMassEditPanel: I_computedRef<boolean>
   isOnlineUrlsSubmitDisabled: I_computedRef<boolean>
   isPersistent: I_computedRef<boolean>
+  isProcessLocalMediaDisabled: I_computedRef<boolean>
   listMediaItems: I_ref<I_faProjectMedia[]>
+  localIntakeRows: I_ref<I_faProjectMediaLocalIntakeRow[]>
   massEditRows: I_ref<I_faProjectMediaMassEditRow[]>
   onlineUrlsDraft: I_ref<string>
   saveAndBackToList: () => Promise<void>
@@ -170,13 +181,17 @@ export interface I_dialogProjectMediaBound {
   closeSingleEditDialog: () => void
   closeSingleEditSlide: () => void
   discardSingleEditSlide: () => void
+  acceptLocalMediaFiles: (sources: readonly I_faProjectMediaLocalIntakeSource[]) => void
   dialogModel: I_ref<boolean>
   dialogTitleI18nKey: I_computedRef<string>
   documentName: I_ref<string>
   isAddOnlineUrlsPanel: I_computedRef<boolean>
+  isLocalIntakePanel: I_computedRef<boolean>
   isMassEditPanel: I_computedRef<boolean>
   isOnlineUrlsSubmitDisabled: I_computedRef<boolean>
   isPersistent: I_computedRef<boolean>
+  isProcessLocalMediaDisabled: I_computedRef<boolean>
+  localIntakeRows: I_ref<I_faProjectMediaLocalIntakeRow[]>
   isSingleEditSaveDisabled: I_computedRef<boolean>
   isSingleEditSlideOpen: I_ref<boolean>
   listMediaItems: I_ref<I_faProjectMedia[]>
